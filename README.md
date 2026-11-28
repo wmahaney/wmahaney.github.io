@@ -74,7 +74,7 @@ File: `index.qmd`.
 | The introduction sentence | The paragraph inside `::: {.wm-bio}` |
 | The job-search line | `_partials/seeking.qmd` holds the sentence. To remove it, delete the line `{{< include /_partials/seeking.qmd >}}` in `index.qmd` |
 | The buttons (CV, Email, GitHub) | The block `::: {.wm-actions .wm-profile-links}`. arXiv and ORCID are added automatically; see [Menu bar and profile links](#menu-bar-and-profile-links) |
-| News | The list inside `::: {.wm-news}`. Newest first, three or four items. Each item is `- [date]{.wm-news-date} text`. Delete the whole block to hide News |
+| Local exploration | The `::: {.wm-home-explore}` block: the interactive ball from `animations/explore.qmd`. Delete the block and the script tag after it to remove it |
 | The four cards (Research, Writing, Code, Teaching) | The `<section class="wm-cards">` block. Each card is one `<a class="wm-card" ...> ... </a>`. Icon names come from [Bootstrap Icons](https://icons.getbootstrap.com) |
 | About me | The paragraphs inside `::: {.wm-about-text}` |
 | Profile photo (the circle beside your name) | Upload `images/profile/profile.jpg` (see the note in that folder). Until it exists, the circle shows the initials WEM |
@@ -377,12 +377,14 @@ It tests the importer alone.
 
 **Add a prime to the menu.** Add it to `PRESETS` in `assets/js/explore.js` and to `PRIMES` in
 `_scripts/sage/explore_data.sage`, run `sage _scripts/sage/explore_data.sage` (a few seconds),
-and commit the two files it writes. The tests then compare the page's neighbours at that prime
+and commit the two files it writes. Without SageMath, `python3 _scripts/explore_fixtures_pari.py <primes>`
+(needs `pip install cypari2`) adds test curves for those primes with PARI; `--check` first
+confirms that it reproduces the stored cases. The tests then compare the page's neighbours at that prime
 with SageMath's. Any other prime can be typed into the page ("another prime…").
 
 **Add a degree ℓ.** Add it to `ELLS` in `_scripts/sage/explore_data.sage` and run the script;
-the page's ℓ menu is read from `modpoly.js`. The largest radius on offer for each ℓ is the
-largest whose ball has at most `MAX_VERTICES` (1600) curves.
+the page's ℓ menu is read from `modpoly.js`. The ball may grow while the next ring could still
+fit within `MAX_VERTICES` (1600) curves, so for small primes it reaches the whole graph.
 
 ## Look: colours, fonts, layout
 

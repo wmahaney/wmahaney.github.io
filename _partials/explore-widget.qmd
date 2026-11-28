@@ -8,7 +8,7 @@
 <figure class="wm-graph wm-explore" id="wm-explore">
   <div class="wm-anim-info">
     <section>
-      <p>For a large prime p the graph G<sub>p</sub>(ℓ) has about p/12 vertices, far too many to store or draw. This page computes a piece of it instead. It picks a supersingular curve at random, by a long random walk from a curve with complex multiplication, and finds the curves within r isogenies of degree ℓ of it: the neighbours of a curve with invariant j are the roots of the modular polynomial Φ<sub>ℓ</sub>(j, Y) in F<sub>p²</sub>. Around a random curve the ball is a tree until its size approaches √p; an edge that closes a cycle is drawn in red.</p>
+      <p>For a large prime p the graph G<sub>p</sub>(ℓ) has about p/12 vertices, far too many to store or draw. This page computes a piece of it instead. It picks a supersingular curve at random, by a long random walk from a curve with complex multiplication, and finds the curves within r isogenies of degree ℓ of it: the neighbours of a curve with invariant j are the roots of the modular polynomial Φ<sub>ℓ</sub>(j, Y) in F<sub>p²</sub>. Around a random curve the ball is a tree until its size approaches √p; an edge that closes a cycle is drawn in red. Under the picture: about how many steps it takes to reach every curve (the diameter), and for the small primes in the menu the ball can grow to the whole graph.</p>
       <p class="wm-anim-params"><span>Parameters</span> p · ℓ · radius (step out, step in) · a new random curve · click a curve to move the centre there</p>
     </section>
   </div>
@@ -40,6 +40,7 @@
     <span class="wm-graph-caption" id="wm-explore-caption">The ball around a random supersingular curve.</span>
     <span class="wm-explore-j"></span>
     <span class="wm-graph-stats" aria-live="polite"></span>
+    <span class="wm-explore-far"></span>
     <span class="wm-graph-legend">
       <span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" class="wm-x-node wm-x-centre"/></svg> the centre</span>
       <span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" class="wm-x-node"/></svg> a curve</span>

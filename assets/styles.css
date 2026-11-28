@@ -525,33 +525,17 @@ body.wm-side-ready,
 .wm-graph:not(.wm-graph-ready) .wm-graph-legend,
 .wm-graph:not(.wm-graph-ready) .wm-graph-hint { visibility: hidden; }
 
-/* ---- Home page: news strip ------------------------------------------------ */
-.wm-news {
+/* ---- Home page: the Local exploration widget -------------------------------- */
+.wm-home-explore {
   border-left: 4px solid var(--wm-accent2);
   padding: 0.25rem 0 0.25rem 1.5rem;
 }
-.wm-news ul {
-  list-style: none;
-  padding: 0;
-  margin: 0.6rem 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-.wm-news li {
-  position: relative;
-  padding-left: 7rem;
-}
-.wm-news-date {
-  position: absolute;
-  left: 0;
-  top: 0.25rem;
+.wm-home-explore > .wm-graph { margin-top: 0.75rem; }
+.wm-home-explore > p:last-child {
+  margin: 0.75rem 0 0;
   font-family: var(--wm-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--wm-muted);
+  font-size: 0.9rem;
 }
-
 /* ---- Home page: about box --------------------------------------------------- */
 .wm-about {
   display: flex;
@@ -814,9 +798,7 @@ a.quarto-grid-link:hover .quarto-grid-item.card {
     padding-top: 2rem;
     gap: 2.5rem;
   }
-  .wm-news { padding-left: 1rem; }
-  .wm-news li { padding-left: 0; }
-  .wm-news-date { position: static; display: block; }
+  .wm-home-explore { padding-left: 0; border-left: 0; }
   .wm-seg button { padding: 0.45rem 0.7rem; }
   .wm-graph-hint { display: none; }
 }

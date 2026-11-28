@@ -48,17 +48,22 @@ I study stochastic problems in Number Theory and Cryptography, particularly rela
 
 :::
 
-<!-- NEWS. Newest first; keep it to the last three or four items. Each item is
-     "- [date]{.wm-news-date} text". Delete the whole block (from "::: {.wm-news}" to its
-     ":::") to hide it. -->
+<!-- LOCAL EXPLORATION. The interactive ball in the isogeny graph G_p(l); the markup is in
+     _partials/explore-widget.qmd (shared with animations/explore.qmd) and the drawing in
+     assets/js/explore.js. Delete from "::: {.wm-home-explore}" to the script tag below its
+     ":::" to remove it. -->
 
-::: {.wm-news}
-[News]{.wm-box-label}
+::: {.wm-home-explore}
+[Local exploration]{.wm-box-label}
 
-- [Oct 2026]{.wm-news-date} New preprint: [*Generating Sets for Maximal Orders in Rational Quaternion Algebras*](https://arxiv.org/abs/2610.10139).
-- [Fall 2026]{.wm-news-date} Teaching MATH 1214: Preparation for Calculus at Virginia Tech.
-- [2025]{.wm-news-date} Talks at MASON VII and at the AMS Southeast and Eastern Sectional Meetings. See [Research](research/index.qmd#talks).
+{{< include /_partials/explore-widget.qmd >}}
+
+[Full page and the mathematics behind it →](animations/explore.qmd)
 :::
+
+```{=html}
+<script type="module" src="assets/js/explore.js"></script>
+```
 
 ```{=html}
 <section class="wm-cards" aria-label="Sections of this site">

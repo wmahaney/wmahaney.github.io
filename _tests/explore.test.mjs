@@ -189,7 +189,7 @@ test("the random start: mixing length and the walk", async () => {
 });
 
 // ---- assets/js/explore.js: the parts that do not touch the page ----------------------------
-import { parseInteger, maxRadius, startRadius, layout, PRESETS, MAX_BITS, approx } from "../assets/js/explore.js";
+import { parseInteger, maxRadius, startRadius, layout, PRESETS, MAX_BITS, approx, roomToGrow, diameterLowerBound, logBig, howFar, DEFAULT_PRIME } from "../assets/js/explore.js";
 
 test("the page: reading a prime, the radii on offer, the layout", async () => {
   assert.equal(parseInteger("2^127 − 1"), M127);
@@ -212,6 +212,23 @@ test("the page: reading a prime, the radii on offer, the layout", async () => {
     assert.ok(size(l, maxRadius(l)) <= 1600 && size(l, maxRadius(l) + 1) > 1600);
     assert.ok(startRadius(l) <= maxRadius(l));
   }
+  // growing by room: in a tree it allows exactly maxRadius(l)
+  for (const l of ELLS) {
+    let r = 0;
+    while (roomToGrow(l, size(l, r), r === 0 ? 1 : (l + 1) * l ** (r - 1), r)) r++;
+    assert.equal(r, maxRadius(l));
+  }
+  assert.ok(PRESETS.some((q) => q.value === DEFAULT_PRIME));
+  // how far: the counting bound is below the diameters computed by _scripts/isogeny_graphs.py
+  // (--diameters), [n, diam G_p(2), diam G_p(3)] for p = 101, 1009, 8191, 65537
+  for (const [n, d2, d3] of [[9, 6, 4], [84, 8, 6], [683, 12, 9], [5462, 17, 11]]) {
+    assert.ok(diameterLowerBound(BigInt(n), 2) <= d2 && diameterLowerBound(BigInt(n), 3) <= d3);
+  }
+  assert.equal(diameterLowerBound(683n, 2), 8);
+  assert.equal(diameterLowerBound(5462n, 3), 8);
+  assert.ok(Math.abs(logBig(5462n, 2) - Math.log2(5462)) < 1e-12);
+  assert.ok(Math.abs(logBig(countSupersingular(M127), 2) - Math.log2(Number(M127) / 12)) < 1e-9);
+  assert.match(howFar(countSupersingular(M127), 2), /log₂ n ≈ 123\.4/);
   assert.equal(approx(83334n), "83 334");
   assert.equal(approx(countSupersingular(M127)), "1.41 × 10³⁷");
   // layout: ring k on the circle of radius 232 k / r about (300, 250), equally spaced in a tree
