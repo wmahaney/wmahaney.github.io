@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Check the output of _scripts/magma/harvest.m and merge it into the site's data stores.
+"""Check the output of _scripts/sage/harvest.sage and merge it into the site's data stores.
 
-    python3 _scripts/magma_import.py harvest.txt [more.txt ...]      # check, then write
-    python3 _scripts/magma_import.py --dry-run harvest.txt           # check only
-    python3 _scripts/magma_import.py --selftest                      # see below
+    python3 _scripts/harvest_import.py harvest.txt [more.txt ...]      # check, then write
+    python3 _scripts/harvest_import.py --dry-run harvest.txt           # check only
+    python3 _scripts/harvest_import.py --selftest                      # see below
 
-Needs Python 3 and numpy (and cypari2 for --selftest only). The rows are built by the
-same functions that build them from PARI (quadratic_row, planar_row, diagonal_row,
-weight_row and brandt_spectrum in limit_laws.py; spectra_row in isogeny_graphs.py),
-so the histograms, distances and checks are identical whichever program computed the
-eigenvalues.
+Needs Python 3 and numpy (and cypari2 for --selftest only); Sage's own Python has both
+(sage -python _scripts/harvest_import.py ...). The rows are built by the same functions
+that build them from PARI (quadratic_row, planar_row, diagonal_row, weight_row and
+brandt_spectrum in limit_laws.py; spectra_row in isogeny_graphs.py), so the histograms,
+distances and checks are identical whichever program computed the eigenvalues.
 
-Stores and records (the record format is described at the top of harvest.m):
+Stores and records (the record format is described at the top of harvest.sage):
 
   limits/planar.json      planar records, grouped by N
   limits/quadratic.json   quadratic records
@@ -30,12 +30,13 @@ before anything is written):
   * a record for a key already in a store (same N, p or k) must agree with it: the same
     dimension, Kolmogorov distances within 2e-4, and histograms differing in at most 2
     counts per bin (eigenvalues on a bin edge). The new row then replaces the old one.
-    This compares Magma's numbers with PARI's wherever the two overlap.
+    This compares Sage's numbers (modular symbols) with PARI's (mfinit) wherever the two
+    overlap.
 
---selftest writes harvest.m-style records for small cases from PARI (via limit_laws.py),
+--selftest writes harvest.sage-style records for small cases from PARI (via limit_laws.py),
 with one Brandt matrix transposed, imports them into a copy of the stores in a temporary
 directory, and checks that every row matches the stored one. It tests this importer, not
-harvest.m.
+harvest.sage.
 """
 from __future__ import annotations
 

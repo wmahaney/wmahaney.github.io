@@ -1,6 +1,6 @@
 ---
 title: "Animations"
-description-meta: "Interactive pictures of supersingular isogeny graphs: random walks, growing balls, and the spectral law of Hecke operators."
+description-meta: "Interactive pictures of supersingular isogeny graphs: random walks, growing balls, the spectral law of Hecke operators, and the graph for a large prime seen from one curve."
 ---
 
 The supersingular isogeny graphs $G_p(2)$, $G_p(\{2,3\})$ and $G_p(\{2,3,5\})$ for 221 primes from 101 to 49991, and graphs with level structure $\Gamma_0(5)$, $\Gamma_1(5)$, $\Gamma(2)$ and $\Gamma(4)$. Each can be shown in full, as its $\mathbb{F}_p$-subgraph, or as its quotient by Frobenius.
@@ -16,6 +16,9 @@ The supersingular isogeny graphs $G_p(2)$, $G_p(\{2,3\})$ and $G_p(\{2,3,5\})$ f
 
 [Limit laws](limits.qmd)
 : Kesten–McKay to Sato–Tate as $\ell \to \infty$; $T_2$ with a character; the eigenvalues of $T_2$ on $S_2(\Gamma_1(N))$ in the plane; $\ell$ and $p$ growing together; the weight aspect.
+
+[Local exploration](explore.qmd)
+: $G_p(\ell)$ for a prime $p$ of up to 1024 bits, seen from one random curve: the ball around it, computed in the browser.
 
 [Read more](about.qmd)
 : Definitions, proofs and sources.

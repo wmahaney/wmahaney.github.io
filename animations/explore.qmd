@@ -1,0 +1,15 @@
+---
+title: "Local exploration"
+description-meta: "The supersingular isogeny graph for a large prime, seen from one random curve: the ball around it, computed in the browser ring by ring."
+---
+
+<!-- The description is in the box at the top of the widget; its text is in
+     _partials/explore-widget.qmd. -->
+
+{{< include /_partials/explore-widget.qmd >}}
+
+```{=html}
+<script type="module" src="../assets/js/explore.js"></script>
+```
+
+Nothing here is read from a file: each neighbourhood is computed when it is asked for, so the prime can be any prime of up to 1024 bits. How the random curve is chosen, how far its law is from the stationary one, and why the ball is a tree: [Local exploration](about.qmd#explore).

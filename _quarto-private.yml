@@ -37,6 +37,8 @@ website:
             text: Spectral law
           - href: animations/limits.qmd
             text: Limit laws
+          - href: animations/explore.qmd
+            text: Local exploration
           - href: animations/about.qmd
             text: Read more
       - text: Statements

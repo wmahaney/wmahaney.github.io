@@ -205,7 +205,7 @@ def make_gamma1():
 
 def quadratic_row(N, y):
     """The row of quadratic.json for N from y = lambda/(i sqrt 2) over the eigenvalues
-    lambda of T_2 on S_2(N, (./N)). Also used by magma_import.py."""
+    lambda of T_2 on S_2(N, (./N)). Also used by harvest_import.py."""
     y = np.asarray(y, dtype=float)
     check(np.allclose(np.sort(y), np.sort(-y), atol=1e-6), f"spectrum not symmetric at N = {N}")
     return {"N": N, "dim": len(y), "hist": hist(y), "ks": round(ks(y, 2), 4)}
@@ -296,7 +296,7 @@ def make_planar():
 
 def planar_row(N, z):
     """The row of planar.json for N from z = lambda/sqrt 2 over all the eigenvalues lambda
-    of T_2 on S_2(Gamma_1(N)). Also used by magma_import.py."""
+    of T_2 on S_2(Gamma_1(N)). Also used by harvest_import.py."""
     z = np.asarray(z, dtype=complex)
     r = np.abs(z)
     # the limit: |z| distributed as |X|, X ~ mu_2; the CDF of |X| at r is 2 F(r) - 1
@@ -369,7 +369,7 @@ def brandt_eigenvalues(p, ell):
 def brandt_spectrum(p, ell, mats, w):
     """The eigenvalues of T_l on S_2(Gamma_0(p)) from the Brandt matrices mats = {2: B(2),
     l: B(l)} (rows sum to l + 1) and the weights w_i = |Aut(E_i)|/2, after the checks.
-    Also used by magma_import.py."""
+    Also used by harvest_import.py."""
     n = len(w)
     check(n == n_supersingular(p), f"number of supersingular j at p = {p}")
     for l, A in mats.items():
@@ -404,7 +404,7 @@ def ell_for(p):
 
 def diagonal_row(p, ell, lam):
     """The row of diagonal.json from the eigenvalues lam of T_l on S_2(Gamma_0(p)).
-    Also used by magma_import.py."""
+    Also used by harvest_import.py."""
     check(ell == ell_for(p), f"l = {ell} is not the largest prime <= (log {p})^2")
     x = np.asarray(lam, dtype=float) / ell ** 0.5
     return {"p": p, "ell": ell, "dim": len(x), "hist": hist(x),
@@ -456,7 +456,7 @@ def level1_dim(k):
 
 def weight_row(k, l, x):
     """The row of weight.json from x = lambda / l^((k-1)/2) over the eigenvalues lambda of
-    T_l on S_k(SL_2(Z)). Also used by magma_import.py."""
+    T_l on S_k(SL_2(Z)). Also used by harvest_import.py."""
     x = np.asarray(x, dtype=float)
     check(len(x) == level1_dim(k), f"dim S_{k}(SL_2(Z)) = {len(x)}")
     check(np.max(np.abs(x)) <= 2 + 1e-9, f"Deligne bound at k = {k}, l = {l}")
