@@ -1339,3 +1339,49 @@ div[data-mode] > .wm-graph .wm-anim-title { display: none; }
 .wm-graph[data-mode="spectral"]:not([data-ell="inf"]) .wm-graph-legend-specinf,
 .wm-graph[data-mode="spectral"][data-ell="inf"] .wm-graph-legend-spec { display: none; }
 .wm-ovl { text-decoration: overline; }
+
+/* ---- Local exploration (animations/explore.qmd, assets/js/explore.js) -------- */
+.wm-x-ring { fill: none; stroke: var(--wm-line); stroke-width: 1; stroke-dasharray: 2 5; }
+.wm-x-edge { fill: none; stroke: var(--wm-accent); stroke-width: 1.1; stroke-linecap: round; opacity: 0.5; pointer-events: none; }
+.wm-x-thin { stroke-width: 0.5; opacity: 0.4; }
+.wm-x-multi { stroke-width: 2.6; opacity: 0.6; }
+.wm-x-chord { stroke: var(--wm-red); stroke-width: 1.5; opacity: 0.85; }
+.wm-x-loop { stroke: var(--wm-red); opacity: 0.85; }
+.wm-x-node { fill: var(--wm-accent); stroke: var(--wm-surface); stroke-width: 1; cursor: pointer; }
+.wm-x-fp { fill: var(--wm-accent2); }
+.wm-x-aut { stroke: var(--wm-red); stroke-width: 2; }
+.wm-x-centre { fill: var(--wm-surface); stroke: var(--wm-ink); stroke-width: 2.5; cursor: default; }
+.wm-x-centre.wm-x-fp { fill: var(--wm-accent2); }
+.wm-x-node:hover { stroke: var(--wm-ink); stroke-width: 2; }
+.wm-explore .wm-graph-walk { gap: 0.45rem 0.9rem; }
+.wm-explore-steps { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--wm-ink); }
+.wm-explore-radius { display: inline-block; min-width: 1.1em; text-align: center; font-variant-numeric: tabular-nums; }
+.wm-explore-btn {
+  font: 700 0.85rem/1 var(--wm-sans);
+  color: var(--wm-ink);
+  background: var(--wm-surface);
+  border: 1.5px solid var(--wm-line);
+  border-radius: 999px;
+  min-width: 1.9rem;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+}
+.wm-explore-btn:hover:not(:disabled) { border-color: var(--wm-accent); }
+.wm-explore-btn:focus-visible { outline: 2px solid var(--wm-accent2); outline-offset: 2px; }
+.wm-explore button:disabled { opacity: 0.45; cursor: default; }
+.wm-explore-custom { display: inline-flex; gap: 0.35rem; align-items: center; }
+.wm-explore-custom[hidden] { display: none; }
+.wm-explore-custom input {
+  font: 500 0.8rem/1.2 var(--wm-mono, ui-monospace, monospace);
+  color: var(--wm-ink);
+  background: var(--wm-surface);
+  border: 1.5px solid var(--wm-line);
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  width: 13rem;
+  max-width: 60vw;
+}
+.wm-explore-custom input:focus-visible { outline: 2px solid var(--wm-accent2); outline-offset: 2px; }
+.wm-explore-j { font-family: var(--wm-mono, ui-monospace, monospace); font-size: 0.76rem; color: var(--wm-ink); min-height: 1.2em; overflow-wrap: anywhere; }
+/* While a ring is being computed the picture stays readable. */
+.wm-explore.wm-graph-loading .wm-graph-svg { opacity: 1; }

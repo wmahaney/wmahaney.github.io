@@ -27,7 +27,7 @@ Pushing any other branch builds it too, without publishing, so a mistake shows u
 The workflow is `.github/workflows/publish.yml`. On every push it:
 
 1. compiles the CV from `cv/cv.tex`, if that file exists (see [CV](#cv));
-2. runs the tests of the random-walk code (`node --test _tests/*.test.mjs`);
+2. runs the tests of the pages' JavaScript (`node --test _tests/*.test.mjs`);
 3. runs `quarto render`, which writes the site to `_site/`;
 4. on `main` only, publishes `_site/`.
 
@@ -228,7 +228,7 @@ The interactive graph in the home page's side panel and on the Animations pages 
 | Drawing and animation | `assets/js/isogeny-hero.js`, `assets/js/spectral.js` |
 | The random walk's transition matrix (no drawing) | `assets/js/walk.js`, tested by `_tests/walk.test.mjs` |
 | Data | `assets/data/isogeny/`, written by `_scripts/isogeny_graphs.py` |
-| The Animations pages | `animations/walks.qmd`, `balls.qmd`, `spectral.qmd`, `about.qmd` (definitions), `index.qmd` |
+| The Animations pages | `animations/walks.qmd`, `balls.qmd`, `spectral.qmd`, `limits.qmd`, `explore.qmd`, `about.qmd` (definitions), `index.qmd` |
 
 **Change the description of an animation.** The box at the top of the picture has one block per
 entry of the animation menu, in `_partials/isogeny-widget.qmd` under `THE INFO PANEL`. Edit the
@@ -319,6 +319,71 @@ The lists of levels, primes and weights are at the top of the script, and it sto
 its checks fails (they are listed at the top of the script). The first picture, Kesten–McKay to
 Sato–Tate, needs no data.
 
+### Larger data with SageMath
+
+`_scripts/sage/harvest.sage` computes the raw spectra with SageMath (modular symbols with
+character, the Victor Miller basis in level one, and Brandt matrices from modular polynomials),
+and `_scripts/harvest_import.py` checks them and merges them into the JSON files. The importer
+builds each row with the same functions as the PARI scripts, so the pages need no change.
+
+| Store | `store=` | Default new range |
+|---|---|---|
+| `limits/planar.json` | `planar` | N = 701, 757, 769, 811, 883, 937, 1009 (`planarN=`) |
+| `limits/quadratic.json` | `quadratic` | 12 primes N ≡ 5 (mod 8), 4000 … 20000 (`quadN=`) |
+| `limits/weight.json` | `weight` | k = 984 … 2400, ℓ = 2, 3, 5 (`weightK=`, `weightL=`) |
+| `limits/diagonal.json` | `diagonal` | 16 primes p, 20000 … 100000 (`diagonalP=`) |
+| `isogeny/spectra.json` | `spectra` | 12 primes p, 50000 … 100000 (`spectraP=`) |
+
+```
+sage _scripts/sage/harvest.sage store=planar planarN=769,1009 jobs=4 out=harvest.txt
+python3 _scripts/harvest_import.py --dry-run harvest.txt     # check only
+python3 _scripts/harvest_import.py harvest.txt               # check and write
+```
+
+Options are written `name=value` (Sage's launcher keeps `--options` for itself); they are
+listed at the top of the script. `jobs=` runs that many items at once. The script appends to
+its output file and prints a timing per item, so it can be run in pieces; an item that fails
+is reported and the others are still written. The importer needs numpy; `sage -python
+_scripts/harvest_import.py …` works where the system Python has none. It stops before writing
+anything if a check fails; where a new row has the same key as a stored one (same N, p or k)
+it must agree with it, which compares Sage's modular symbols with PARI's `mfinit`.
+
+Timings on one core (SageMath 10.9), to plan a run: planar N = 701 takes 3.5 minutes and
+N = 769 takes 4 (PARI did not finish N = 769 in 6.5 GB); quadratic N = 4013 takes 30 seconds;
+weight k = 960 takes 16 seconds and k = 1464 takes 2.5 minutes, for ℓ = 5; Brandt matrices take
+19 seconds at p = 49991 for ℓ = 2, 3, 5, and 94 seconds at p = 20011 for ℓ = 2 and 97.
+
+Rows from Brandt matrices with p near 100000 need a few GB of memory in the importer (dense
+matrices of size about p/12). After an import, update the numbers quoted in
+`animations/about.qmd` (the largest N or p shown, and the statistics there).
+
+`python3 _scripts/harvest_import.py --selftest` (needs cypari2) writes records in the
+harvester's format from PARI for small cases and checks that they import to the stored rows.
+It tests the importer alone.
+
+### The Local exploration page
+
+`animations/explore.qmd` draws a ball in G_p(ℓ) around a random curve, for a prime p of up to
+1024 bits. It reads no data file: the curves are computed in the browser.
+
+| Part | File |
+|---|---|
+| Markup: the info panel, the controls, the legend | `_partials/explore-widget.qmd` |
+| Drawing, the controls, the menu of primes (`PRESETS`) | `assets/js/explore.js` |
+| Arithmetic in F_{p²}, neighbours, the random curve, the ball (no drawing) | `assets/js/ssgraph.js`, tested by `_tests/explore.test.mjs` |
+| The modular polynomials Φ_2, Φ_3, Φ_5, Φ_7 | `assets/js/modpoly.js`, written by `_scripts/sage/explore_data.sage` |
+| Test curves computed by SageMath | `_tests/fixtures/explore.json`, written by the same script |
+| Statements and proofs | `animations/about.qmd#explore` |
+
+**Add a prime to the menu.** Add it to `PRESETS` in `assets/js/explore.js` and to `PRIMES` in
+`_scripts/sage/explore_data.sage`, run `sage _scripts/sage/explore_data.sage` (a few seconds),
+and commit the two files it writes. The tests then compare the page's neighbours at that prime
+with SageMath's. Any other prime can be typed into the page ("another prime…").
+
+**Add a degree ℓ.** Add it to `ELLS` in `_scripts/sage/explore_data.sage` and run the script;
+the page's ℓ menu is read from `modpoly.js`. The largest radius on offer for each ℓ is the
+largest whose ball has at most `MAX_VERTICES` (1600) curves.
+
 ## Look: colours, fonts, layout
 
 - Colours: `assets/theme-light.scss` and `assets/theme-dark.scss` (the `--wm-*` values near the
@@ -345,8 +410,8 @@ Sato–Tate, needs no data.
 | `images/` | Uploads: profile photo, figures, favicon, social card |
 | `_partials/` | Shared pieces: the isogeny graph, the job-search line |
 | `assets/` | Styles, scripts, graph data, the two small Lua filters |
-| `_scripts/` | Python scripts that compute the graph data and figures |
-| `_tests/` | Tests of the random-walk code |
+| `_scripts/` | Python and SageMath scripts that compute the graph data and figures |
+| `_tests/` | Tests of the random-walk code, the limit laws and the local exploration |
 | `_quarto.yml`, `_quarto-public.yml`, `_quarto-private.yml` | Site settings and the two menus |
 | `.github/workflows/publish.yml` | Builds and publishes the site |
 | `.vscode/settings.json` | Makes VS Code's LaTeX extension write its files to a `build/` folder |

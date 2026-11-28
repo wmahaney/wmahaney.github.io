@@ -225,6 +225,28 @@ Murty and Sinha (2009) work out explicit bounds for each term of the trace formu
 
 The picture uses $k = 24, 48, \dots, 960$, where $\dim S_k = k/12$, and $\ell = 2, 3, 5$. The matrix of $T_\ell$ is computed exactly on the basis $\Delta^i E_4^a E_6^b$ ($1 \leq i \leq \dim S_k$, $4a + 6b = k - 12i$) from $q$-expansions, and its characteristic polynomial is solved numerically with enough digits; the script checks it against PARI's `mfheckemat` for $k \leq 120$, and that $T_2 \Delta = -24\Delta$. All the rescaled eigenvalues lie in $[-2, 2]$ (Deligne; *checked*). With at most 80 eigenvalues the histograms are coarse: at $k = 960$ the Kolmogorov distance to $\mu_2$ is $0.044$.
 
+## Local exploration {#explore}
+
+The [Local exploration](explore.qmd) page draws a ball in $G_p(\ell)$, $\ell \in \{2, 3, 5, 7\}$, for a prime $p$ of up to 1024 bits. The graph has about $p/12$ vertices and none of it is stored: the page computes the ball in the browser (`assets/js/ssgraph.js`), one neighbourhood at a time.
+
+**Neighbours.** For an elliptic curve $E$ in characteristic $p \neq \ell$, the classical modular polynomial satisfies
+$$\Phi_\ell(j(E), Y) = \prod_{K} \big(Y - j(E/K)\big),$$
+the product over the $\ell + 1$ subgroups $K$ of order $\ell$. So the number of edges from $j$ to $j'$ in $G_p(\ell)$, counted by kernels as in [Conventions](#conventions), is the multiplicity of $j'$ as a root of $\Phi_\ell(j, Y)$. If $E$ is supersingular then so is every $E/K$, and all the roots lie in $\mathbb{F}_{p^2}$, written as in [Conventions](#conventions). The page finds them by dividing out the root it came from, then by the quadratic formula (a square root in $\mathbb{F}_{p^2}$, from two square roots in $\mathbb{F}_p$) or by equal-degree splitting with $\gcd\big((Y + a)^{(p^2-1)/2} - 1, f\big)$ for random $a$. *Checked* in `_tests/explore.test.mjs`: for $p$ from $101$ to $2^{255} - 19$ the neighbours agree with those SageMath computes from kernel polynomials, without modular polynomials (`_scripts/sage/explore_data.sage`), and for small $p$ the ball grows to all of the supersingular $j$-invariants, with the Brandt relation of [Unbalanced edge counts](#directed).
+
+**The first curve.** The page starts from the reduction of a curve with complex multiplication by the maximal order of discriminant $D$, for the first $D$ among $-3, -4, -7, -8, -11, -19, -43, -67, -163$ in which $p$ does not split; its $j$-invariant is an integer, and it is supersingular by Deuring's criterion. (About one prime in 512 splits in all nine fields; the page then asks for another prime.)
+
+**The random curve.** From the first curve $E_0$ the page takes $L$ steps of the walk on $G_p(2)$ that chooses one of the three kernels uniformly; its transition matrix is $P = B(2)/3$. Let $w_E = \lvert\mathrm{Aut}(E)\rvert/2$ and let $\pi$ be the probability law with $\pi(E)$ proportional to $1/w_E$: the uniform law, but for $j = 0$ and $j = 1728$. Then, for every $E_0$,
+$$\big\lVert P^L(E_0, \cdot) - \pi \big\rVert_{\mathrm{TV}} \;\leq\; \frac{\sqrt{p-1}}{4} \left(\frac{2\sqrt2}{3}\right)^{L} .$$
+The page takes the least $L$ that makes the right side at most $2^{-20}$: $L = 330$ for $p = 10^6 + 3$, $960$ for $p = 2^{127} - 1$, and $1713$ for $p = 2^{255} - 19$.
+
+*Proof.* By the Brandt relation $B(2)_{EE'}\, w_{E'} = B(2)_{E'E}\, w_E$, so $\pi(E) P(E, E') = \pi(E') P(E', E)$: the walk is reversible for $\pi$. The eigenvalues of $B(2)$ are $3$, once, and the eigenvalues of $T_2$ on $S_2(\Gamma_0(p))$, which have absolute value at most $2\sqrt2$ (see [The spectral law](#spectral)). For a reversible chain whose eigenvalues other than $1$ have absolute value at most $c$, $4\,\lVert P^L(x, \cdot) - \pi\rVert_{\mathrm{TV}}^2 \leq \frac{1 - \pi(x)}{\pi(x)}\, c^{2L}$ (Diaconis and Stroock, Proposition 3). Finally $\sum_E 1/w_E = (p-1)/12$ by the Eichler mass formula and $w_E \leq 3$, so $\pi(E) \geq 4/(p-1)$. $\qquad\blacksquare$
+
+The bound holds for the walk as it is defined; the page draws its random choices from the browser's `crypto.getRandomValues`.
+
+**The ball.** The vertices at distance $k$ from the centre are found from those at distance $k - 1$. Every curve at distance less than the radius $r$ has had all its neighbours computed, so the picture has every edge of the ball except those joining two curves of the outermost ring, which are not computed. If the ball is a tree, the ring at distance $k$ has $(\ell + 1)\ell^{k-1}$ curves; the caption says when it has fewer.
+
+**Why a tree.** Two different non-backtracking paths of length at most $r$ from $E$ to the same curve give, by composing one with the dual of the other, an endomorphism of $E$ of degree at most $\ell^{2r}$ that is not multiplication by an integer (for $j(E) \neq 0, 1728$). It generates an imaginary quadratic order of discriminant $-D$ with $D \leq 4\ell^{2r}$, and by Deuring's lifting theorem $E$ is then the reduction of a curve with complex multiplication by an order of such a discriminant. There are at most $\sum_{D \leq 4\ell^{2r}} h(-D) = O(\ell^{3r})$ such $j$-invariants. This is a sketch of my own and not a statement checked by the tests. It gives: for a curve drawn from $\pi$, the ball of radius $r$ is a tree with probability $1 - O(\ell^{3r}/p)$. For $p = 2^{127} - 1$ and the largest ball the page draws, $\ell^{3r}/p$ is below $10^{-29}$; for $p = 10^6 + 3$ ($83\,334$ curves) and $\ell = 2$ a cycle has usually appeared by radius 8, where the ball has 766 curves, and the page draws the edges that close cycles in red.
+
 ## When the $\mathbb{F}_p$-subgraph is empty {#fixed-level}
 
 Without level structure the $\mathbb{F}_p$-subgraph is never empty. With level structure it can be, for the following reason.
@@ -294,3 +316,5 @@ Computed by the script. Edges are directed. "Spine" means the $\mathbb{F}_p$-sub
 - Henri Cohen and Joseph Oesterlé, *Dimensions des espaces de formes modulaires*, Lecture Notes in Math. 627 (1977): the dimension of $S_k(N,\chi)$.
 - Harry Kesten, *Symmetric random walks on groups*, Trans. AMS 92 (1959); Brendan McKay, *The expected eigenvalue distribution of a large regular graph*, Linear Algebra Appl. 40 (1981).
 - Joseph Silverman, *The Arithmetic of Elliptic Curves*: the Hasse bound (Ch. V) and twists (Ch. X).
+- Persi Diaconis and Daniel Stroock, *Geometric bounds for eigenvalues of Markov chains*, Ann. Appl. Probab. 1 (1991), Proposition 3: the total variation bound for a reversible chain from its second eigenvalue.
+- Max Deuring, *Die Typen der Multiplikatorenringe elliptischer Funktionenkörper*, Abh. Math. Sem. Hamburg 14 (1941): the reduction of a curve with complex multiplication is supersingular exactly when $p$ does not split, and endomorphisms lift.
