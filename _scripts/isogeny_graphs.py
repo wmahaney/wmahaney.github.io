@@ -8,6 +8,8 @@ page loads only the one you pick), an index.json listing them, and spectra.json.
     python3 _scripts/isogeny_graphs.py            # the default list of primes
     python3 _scripts/isogeny_graphs.py 431 1009   # your own primes (any primes >= 5)
     python3 _scripts/isogeny_graphs.py --skip-spectra   # leave spectra.json alone
+    python3 _scripts/isogeny_graphs.py --table 431      # print the "Numbers at p" tables
+    python3 _scripts/isogeny_graphs.py --diameters 1009 8191   # diameters of G_p(2), G_p(3)
 
 Five graphs are computed for each prime p:
 
@@ -1356,7 +1358,8 @@ def aut_dict(aut, generic: int = 2):
     return {str(k): a for k, a in enumerate(aut) if a != generic}
 
 
-def compute(p: int, level5: bool = True):
+def compute(p: int, level5: bool = True, keep: bool = False):
+    """keep=True also stores each graph's matrices as "_mats" (for --table; never written)."""
     F = Fp2(p)
     js = supersingular_js(F)
     n = len(js)
@@ -1383,6 +1386,8 @@ def compute(p: int, level5: bool = True):
             "nodes": nodes, "fp": fixed, "jfp": jfp, "sigma": sigma,
             "links": [lk for ell, M in mats for lk in lf(M, ell)],
             "fold": fold_links(edges, sigma, sig_e, directed), "lambda2": lam}
+        if keep:
+            graphs[key]["_mats"] = mats
         if directed:
             graphs[key]["directed"] = True
 
@@ -1559,6 +1564,75 @@ def is_prime(n: int) -> bool:
     return n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))
 
 
+def spectral_data(mats):
+    """Degree k, lambda = the largest |eigenvalue| other than the trivial one, the
+    Ramanujan bound (the sum of 2 sqrt(l) over the l used), and the diameter (the largest
+    directed distance; an edge s -> t exists when A[s][t] > 0)."""
+    import numpy as np
+    k = sum(ell + 1 for ell, _ in mats)
+    M = sum(np.array(A, dtype=float) for _, A in mats)
+    ev = sorted(abs(np.linalg.eigvals(M)), reverse=True)
+    assert abs(ev[0] - k) < 1e-6
+    return k, float(ev[1]), sum(RAMANUJAN[ell] for ell, _ in mats), diameter(M)
+
+
+def diameter(M):
+    """The largest directed distance in the graph with an edge s -> t when M[s][t] > 0."""
+    from collections import deque
+    import numpy as np
+    M = np.asarray(M)
+    n = len(M)
+    out = [np.flatnonzero(row).tolist() for row in M]
+    diam = 0
+    for s in range(n):
+        dist = [-1] * n
+        dist[s] = 0
+        queue = deque([s])
+        while queue:
+            v = queue.popleft()
+            for t in out[v]:
+                if dist[t] < 0:
+                    dist[t] = dist[v] + 1
+                    queue.append(t)
+        assert min(dist) >= 0, "not strongly connected"
+        diam = max(diam, max(dist))
+    return diam
+
+
+TABLE_ROWS = [("2", r"$G_p(2)$"), ("23", r"$G_p(\{2,3\})$"), ("235", r"$G_p(\{2,3,5\})$"),
+              ("2b5", r"$G_p(2)$, $\Gamma_0(5)$"), ("23b5", r"$G_p(\{2,3\})$, $\Gamma_0(5)$"),
+              ("2g15", r"$G_p(2)$, $\Gamma_1(5)$"), ("3g2", r"$G_p(3)$, $\Gamma(2)$")]
+
+
+def print_table(p: int) -> None:
+    """The spectral table of the "Numbers at p" section of animations/about.qmd."""
+    g = compute(p, level5=True, keep=True)["graphs"]
+    print("| graph | vertices | degree $k$ | $\\lambda$ | $\\sum 2\\sqrt{\\ell}$ "
+          "| gap $k - \\lambda$ | diameter | $\\log_{k-1} n$ |")
+    print("|---|--:|--:|--:|--:|--:|--:|--:|")
+    for key, name in TABLE_ROWS:
+        if key not in g:
+            continue
+        k, lam, bound, diam = spectral_data(g[key]["_mats"])
+        n = len(g[key]["nodes"])
+        print(f"| {name} | {n} | {k} | {lam:.3f} | {bound:.3f} | {k - lam:.3f} | {diam} "
+              f"| {math.log(n) / math.log(k - 1):.2f} |")
+
+
+def print_diameters(primes) -> None:
+    """For each prime: n, and the diameter of G_p(2) and of G_p(3) with log_l n beside it."""
+    print("| $p$ | $n$ | diam $G_p(2)$ | $\\log_2 n$ | diam $G_p(3)$ | $\\log_3 n$ |")
+    print("|--:|--:|--:|--:|--:|--:|")
+    for p in primes:
+        F = Fp2(p)
+        js = supersingular_js(F)
+        n = len(js)
+        d2 = diameter(isogeny_adjacency(F, js, 2))
+        d3 = diameter(isogeny_adjacency(F, js, 3))
+        print(f"| {p} | {n} | {d2} | {math.log2(n):.2f} | {d3} | {math.log(n, 3):.2f} |",
+              flush=True)
+
+
 def main():
     random.seed(0)
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -1566,6 +1640,13 @@ def main():
     bad = [p for p in primes if not is_prime(p) or p < 5]
     if bad:
         sys.exit(f"not primes >= 5: {bad}")
+    if "--table" in sys.argv:
+        for p in primes:
+            print_table(p)
+        return
+    if "--diameters" in sys.argv:
+        print_diameters(primes)
+        return
     out = Path(__file__).resolve().parent.parent / "assets" / "data" / "isogeny"
     out.mkdir(parents=True, exist_ok=True)
     if "--spectra-only" in sys.argv:

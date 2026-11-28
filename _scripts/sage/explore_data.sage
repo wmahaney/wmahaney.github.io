@@ -30,7 +30,7 @@ CM_J = [(-3, 0), (-4, 1728), (-7, -3375), (-8, 8000), (-11, -32768), (-19, -8847
         (-43, -884736000), (-67, -147197952000), (-163, -262537412640768000)]
 # The primes offered in the page's menu (see PRESETS in assets/js/explore.js), and small
 # primes where j = 0 or 1728 is supersingular, to test loops and multiple edges.
-PRIMES = [101, 431, 1009, 10^6 + 3, 2^31 - 1, 2^61 - 1, 2^127 - 1, 2^255 - 19]
+PRIMES = [101, 431, 1009, 2^13 - 1, 2^16 + 1, 2^19 - 1, 10^6 + 3, 2^20 - 3, 2^20 + 7, 2^31 - 1, 2^61 - 1, 2^127 - 1, 2^255 - 19]
 
 
 def write_modpoly():

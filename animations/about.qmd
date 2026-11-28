@@ -231,7 +231,7 @@ The [Local exploration](explore.qmd) page draws a ball in $G_p(\ell)$, $\ell \in
 
 **Neighbours.** For an elliptic curve $E$ in characteristic $p \neq \ell$, the classical modular polynomial satisfies
 $$\Phi_\ell(j(E), Y) = \prod_{K} \big(Y - j(E/K)\big),$$
-the product over the $\ell + 1$ subgroups $K$ of order $\ell$. So the number of edges from $j$ to $j'$ in $G_p(\ell)$, counted by kernels as in [Conventions](#conventions), is the multiplicity of $j'$ as a root of $\Phi_\ell(j, Y)$. If $E$ is supersingular then so is every $E/K$, and all the roots lie in $\mathbb{F}_{p^2}$, written as in [Conventions](#conventions). The page finds them by dividing out the root it came from, then by the quadratic formula (a square root in $\mathbb{F}_{p^2}$, from two square roots in $\mathbb{F}_p$) or by equal-degree splitting with $\gcd\big((Y + a)^{(p^2-1)/2} - 1, f\big)$ for random $a$. *Checked* in `_tests/explore.test.mjs`: for $p$ from $101$ to $2^{255} - 19$ the neighbours agree with those SageMath computes from kernel polynomials, without modular polynomials (`_scripts/sage/explore_data.sage`), and for small $p$ the ball grows to all of the supersingular $j$-invariants, with the Brandt relation of [Unbalanced edge counts](#directed).
+the product over the $\ell + 1$ subgroups $K$ of order $\ell$. So the number of edges from $j$ to $j'$ in $G_p(\ell)$, counted by kernels as in [Conventions](#conventions), is the multiplicity of $j'$ as a root of $\Phi_\ell(j, Y)$. If $E$ is supersingular then so is every $E/K$, and all the roots lie in $\mathbb{F}_{p^2}$, written as in [Conventions](#conventions). The page finds them by dividing out the root it came from, then by the quadratic formula (a square root in $\mathbb{F}_{p^2}$, from two square roots in $\mathbb{F}_p$) or by equal-degree splitting with $\gcd\big((Y + a)^{(p^2-1)/2} - 1, f\big)$ for random $a$. *Checked* in `_tests/explore.test.mjs`: for $p$ from $101$ to $2^{255} - 19$, including every prime in the page's menu, the neighbours agree with those computed from kernel polynomials, without modular polynomials, by SageMath (`_scripts/sage/explore_data.sage`) or by its port to PARI (`_scripts/explore_fixtures_pari.py`, which reproduces the stored SageMath cases), and for small $p$ the ball grows to all of the supersingular $j$-invariants, with the Brandt relation of [Unbalanced edge counts](#directed).
 
 **The first curve.** The page starts from the reduction of a curve with complex multiplication by the maximal order of discriminant $D$, for the first $D$ among $-3, -4, -7, -8, -11, -19, -43, -67, -163$ in which $p$ does not split; its $j$-invariant is an integer, and it is supersingular by Deuring's criterion. (About one prime in 512 splits in all nine fields; the page then asks for another prime.)
 
@@ -246,6 +246,28 @@ The bound holds for the walk as it is defined; the page draws its random choices
 **The ball.** The vertices at distance $k$ from the centre are found from those at distance $k - 1$. Every curve at distance less than the radius $r$ has had all its neighbours computed, so the picture has every edge of the ball except those joining two curves of the outermost ring, which are not computed. If the ball is a tree, the ring at distance $k$ has $(\ell + 1)\ell^{k-1}$ curves; the caption says when it has fewer.
 
 **Why a tree.** Two different non-backtracking paths of length at most $r$ from $E$ to the same curve give, by composing one with the dual of the other, an endomorphism of $E$ of degree at most $\ell^{2r}$ that is not multiplication by an integer (for $j(E) \neq 0, 1728$). It generates an imaginary quadratic order of discriminant $-D$ with $D \leq 4\ell^{2r}$, and by Deuring's lifting theorem $E$ is then the reduction of a curve with complex multiplication by an order of such a discriminant. There are at most $\sum_{D \leq 4\ell^{2r}} h(-D) = O(\ell^{3r})$ such $j$-invariants. This is a sketch of my own and not a statement checked by the tests. It gives: for a curve drawn from $\pi$, the ball of radius $r$ is a tree with probability $1 - O(\ell^{3r}/p)$. For $p = 2^{127} - 1$ and the largest ball the page draws, $\ell^{3r}/p$ is below $10^{-29}$; for $p = 10^6 + 3$ ($83\,334$ curves) and $\ell = 2$ a cycle has usually appeared by radius 8, where the ball has 766 curves, and the page draws the edges that close cycles in red.
+
+**How far to go.** Let $n = \#S \approx p/12$. The caption under the picture gives three numbers for $G_p(\ell)$.
+
+- *A lower bound for the diameter.* Every curve has $\ell + 1$ outgoing edges, and a curve reached at distance $k \geq 1$ has at most $\ell$ edges leading further out (one goes back along the dual isogeny), so a ball of radius $r$ holds at most $1 + (\ell+1)(\ell^r - 1)/(\ell - 1)$ curves. A ball containing all $n$ curves therefore has radius at least the least $D$ with $1 + (\ell+1)(\ell^D - 1)/(\ell - 1) \geq n$, which is about $\log_\ell n$. This is the bound $\operatorname{diam} \geq \log_{k-1} n$ for a $k$-regular graph, here with $k = \ell + 1$.
+- *An upper bound.* $G_p(\ell)$ is a Ramanujan graph: its eigenvalues other than $\ell + 1$ have absolute value at most $2\sqrt\ell$ (Pizer; see [The spectral law](#spectral)). A $k$-regular Ramanujan graph on $n$ vertices has diameter at most $2(1+\epsilon)\log_{k-1} n$ for $n$ large (Lubotzky, Phillips and Sarnak; as stated by Sardari, §1.1). $G_p(\ell)$ is regular except for the unbalanced edges at $j = 0, 1728$, so the caption gives $2\log_\ell n$ as an approximate upper bound, not a theorem about $G_p(\ell)$.
+- *Typical distances.* For a $k$-regular Ramanujan graph and $R > (1+\epsilon)\log_{k-1} n$, all but $n^{1-\epsilon}(1+R)^2$ vertices can be reached from a given vertex by a non-backtracking walk of length $R$ (Sardari, Theorem 1.4). So from a random curve almost every curve is within about $\log_\ell n$ steps, and only a few curves are farther.
+
+The exact diameters, computed by `python3 _scripts/isogeny_graphs.py --diameters 101 1009 4093 8191 16381 32749 65537` (breadth-first search from every vertex):
+
+| $p$ | $n$ | diameter of $G_p(2)$ | $\log_2 n$ | diameter of $G_p(3)$ | $\log_3 n$ |
+|--:|--:|--:|--:|--:|--:|
+| 101 | 9 | 6 | 3.17 | 4 | 2.00 |
+| 1009 | 84 | 8 | 6.39 | 6 | 4.03 |
+| 4093 | 341 | 12 | 8.41 | 7 | 5.31 |
+| 8191 | 683 | 12 | 9.42 | 9 | 5.94 |
+| 16381 | 1365 | 14 | 10.41 | 9 | 6.57 |
+| 32749 | 2729 | 16 | 11.41 | 10 | 7.20 |
+| 65537 | 5462 | 17 | 12.42 | 11 | 7.83 |
+
+For $1009 \leq p \leq 65537$ the ratio of the diameter to $\log_\ell n$ is between 1.25 and 1.52, inside the range from 1 to 2 that the bounds allow. (For the bipartite and non-bipartite LPS graphs Sardari proves the diameter is at least about $\tfrac43 \log_{k-1} n$; whether the same holds for $G_p(\ell)$ is not settled here.)
+
+The page draws at most 1600 curves. For a tree that is radius 9 for $\ell = 2$; once cycles close the rings are smaller and the ball may grow further. For $p = 1009$ and $p = 2^{13} - 1$ the ball reaches the whole graph, and the page says so. For $p$ near $2^{20}$, where $\log_2 n \approx 16.4$, it stops a little more than halfway.
 
 ## When the $\mathbb{F}_p$-subgraph is empty {#fixed-level}
 
@@ -286,19 +308,17 @@ Computed by the script. Edges are directed. "Spine" means the $\mathbb{F}_p$-sub
 | $G_p(2)$, $\Gamma_1(5)$ | 430 | 0 | 1290 | 0 | 0 | 215 | 645 |
 | $G_p(3)$, $\Gamma(2)$ | 215 | 63 | 860 | 138 | 126 | 139 | 493 |
 
-## Numbers at $p = 431$
+**Spectra and diameters.** Computed by `python3 _scripts/isogeny_graphs.py --table 431`. Edges are counted as in [Conventions](#conventions), so every vertex has out-degree $k = \sum (\ell + 1)$ over the $\ell$ used. $\lambda$ is the largest absolute value of an eigenvalue of the adjacency matrix other than the eigenvalue $k$ itself. The Ramanujan bound is $\sum 2\sqrt\ell$: the operators $T_\ell$ commute, so on a common eigenvector the eigenvalue of the sum is the sum of eigenvalues, each at most $2\sqrt\ell$ in absolute value (*checked*: $\lambda$ is at most this bound for every graph and prime the script computes). The spectral gap is $k - \lambda$. The diameter is the largest directed distance; $\log_{k-1} n$ is the lower bound for it from counting, up to rounding (see [How far to go](#explore)).
 
-Computed by the script. Edges are directed. "Spine" means the $\mathbb{F}_p$-subgraph (the vertices fixed by Frobenius, and the edges between them); "fixed edges" are the edges fixed by Frobenius, which all lie in the spine; the last two columns describe the quotient by Frobenius.
-
-| graph | vertices | spine vertices | edges | spine edges | fixed edges | quotient vertices | quotient edges |
+| graph | vertices | degree $k$ | $\lambda$ | $\sum 2\sqrt\ell$ | gap $k - \lambda$ | diameter | $\log_{k-1} n$ |
 |---|--:|--:|--:|--:|--:|--:|--:|
-| $G_p(2)$ | 37 | 21 | 111 | 49 | 41 | 29 | 76 |
-| $G_p(\{2,3\})$ | 37 | 21 | 259 | 107 | 83 | 29 | 171 |
-| $G_p(\{2,3,5\})$ | 37 | 21 | 481 | 187 | 125 | 29 | 303 |
-| $G_p(2)$, $\Gamma_0(5)$ | 216 | 42 | 648 | 88 | 84 | 129 | 366 |
-| $G_p(\{2,3\})$, $\Gamma_0(5)$ | 216 | 42 | 1512 | 176 | 168 | 129 | 840 |
-| $G_p(2)$, $\Gamma_1(5)$ | 430 | 0 | 1290 | 0 | 0 | 215 | 645 |
-| $G_p(3)$, $\Gamma(2)$ | 215 | 63 | 860 | 138 | 126 | 139 | 493 |
+| $G_p(2)$ | 37 | 3 | 2.773 | 2.828 | 0.227 | 7 | 5.21 |
+| $G_p(\{2,3\})$ | 37 | 7 | 5.940 | 6.293 | 1.060 | 4 | 2.02 |
+| $G_p(\{2,3,5\})$ | 37 | 13 | 7.317 | 10.765 | 5.683 | 3 | 1.45 |
+| $G_p(2)$, $\Gamma_0(5)$ | 216 | 3 | 2.826 | 2.828 | 0.174 | 12 | 7.75 |
+| $G_p(\{2,3\})$, $\Gamma_0(5)$ | 216 | 7 | 5.940 | 6.293 | 1.060 | 6 | 3.00 |
+| $G_p(2)$, $\Gamma_1(5)$ | 430 | 3 | 2.826 | 2.828 | 0.174 | 12 | 8.75 |
+| $G_p(3)$, $\Gamma(2)$ | 215 | 4 | 3.444 | 3.464 | 0.556 | 7 | 4.89 |
 
 ## Sources
 
@@ -317,4 +337,6 @@ Computed by the script. Edges are directed. "Spine" means the $\mathbb{F}_p$-sub
 - Harry Kesten, *Symmetric random walks on groups*, Trans. AMS 92 (1959); Brendan McKay, *The expected eigenvalue distribution of a large regular graph*, Linear Algebra Appl. 40 (1981).
 - Joseph Silverman, *The Arithmetic of Elliptic Curves*: the Hasse bound (Ch. V) and twists (Ch. X).
 - Persi Diaconis and Daniel Stroock, *Geometric bounds for eigenvalues of Markov chains*, Ann. Appl. Probab. 1 (1991), Proposition 3: the total variation bound for a reversible chain from its second eigenvalue.
+- Alexander Lubotzky, Ralph Phillips and Peter Sarnak, *Ramanujan graphs*, Combinatorica 8 (1988): the diameter of a Ramanujan graph is at most about $2\log_{k-1} n$.
+- Naser T. Sardari, [Diameter of Ramanujan graphs and random Cayley graphs](https://arxiv.org/abs/1511.09340), arXiv:1511.09340: the upper bound $2(1+\epsilon)\log_{k-1} n$ as above (§1.1), typical distances (Theorem 1.4), and the lower bound $\tfrac43\log_{k-1} n$ for LPS graphs (Theorem 1.1).
 - Max Deuring, *Die Typen der Multiplikatorenringe elliptischer Funktionenkörper*, Abh. Math. Sem. Hamburg 14 (1941): the reduction of a curve with complex multiplication is supersingular exactly when $p$ does not split, and endomorphisms lift.

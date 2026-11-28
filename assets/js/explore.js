@@ -21,15 +21,24 @@ const el = (name, attrs = {}, parent) => {
 };
 
 // The primes of the menu. _scripts/sage/explore_data.sage computes test curves for each.
+// The small ones (up to about 2^20) are there so that the reader can watch the ball fill the
+// whole graph, or see how far short of it the page stops.
 export const PRESETS = [
+  { value: "1009", label: "1009" },
+  { value: "8191", label: "2¹³ − 1" },
+  { value: "65537", label: "2¹⁶ + 1" },
+  { value: "524287", label: "2¹⁹ − 1" },
   { value: "1000003", label: "10⁶ + 3" },
+  { value: "1048573", label: "2²⁰ − 3" },
+  { value: "1048583", label: "2²⁰ + 7" },
   { value: "2147483647", label: "2³¹ − 1" },
   { value: "2305843009213693951", label: "2⁶¹ − 1" },
   { value: "170141183460469231731687303715884105727", label: "2¹²⁷ − 1" },
   { value: "57896044618658097711785492504343953926634992332820282019728792003956564819949", label: "2²⁵⁵ − 19" },
 ];
+export const DEFAULT_PRIME = "170141183460469231731687303715884105727";   // 2^127 - 1
 export const MAX_BITS = 1024;
-const MAX_VERTICES = 1600;
+export const MAX_VERTICES = 1600;
 
 // The largest radius whose ball has at most MAX_VERTICES vertices when it is a tree, and
 // the radius the page starts with.
@@ -39,6 +48,39 @@ export function maxRadius(l) {
   return r;
 }
 export const startRadius = (l) => ({ 2: 5, 3: 3 }[l] || 2);
+// Whether the next ring still fits: every curve of the outer ring has at most l curves
+// further out (one of its l + 1 isogenies goes back the way it came), and the centre has
+// l + 1. In a tree this allows exactly maxRadius(l); once cycles close, the rings are
+// smaller than a tree's and the ball may grow further, up to the whole graph for small p.
+export function roomToGrow(l, size, ring, radius) {
+  return size + (radius === 0 ? l + 1 : l * ring) <= MAX_VERTICES;
+}
+
+// ---- how far: the diameter of G_p(l) ---------------------------------------------------------
+
+// log_l n for a BigInt n, from its leading 53 bits.
+export function logBig(n, l) {
+  const b = n.toString(2).length, shift = Math.max(0, b - 53);
+  return (Math.log2(Number(n >> BigInt(shift))) + shift) / Math.log2(l);
+}
+// A lower bound for the diameter of G_p(l) with n vertices: the smallest D with
+// 1 + (l + 1)(l^D - 1)/(l - 1) >= n, the most curves a ball of radius D can hold.
+export function diameterLowerBound(n, l) {
+  const L = BigInt(l);
+  let D = 0, size = 1n, ring = 1n;
+  while (size < n) { ring = D === 0 ? L + 1n : ring * L; size += ring; D++; }
+  return D;
+}
+// The sentence under the picture: about how far one has to go in G_p(l).
+export function howFar(n, l) {
+  const lg = logBig(n, l), sub = "₀₁₂₃₄₅₆₇₈₉"[l] || String(l);
+  const fmt = (x) => (x < 1000 ? x.toFixed(1) : group(Math.round(x)));
+  return `How far to go: Gₚ(${l}) has n = ${approx(n)} curves, and log${sub} n ≈ ${fmt(lg)}. `
+    + `Its diameter is at least ${group(diameterLowerBound(n, l))}, since a ball of radius r holds at most `
+    + `1 + ${l + 1}(${l}ʳ − 1)${l === 2 ? "" : "/" + (l - 1)} curves; it is at most about 2 log${sub} n ≈ ${fmt(2 * lg)}, `
+    + `because Gₚ(${l}) is a Ramanujan graph; and most curves are about log${sub} n apart. `
+    + (l <= 3 ? `For 1009 ≤ p ≤ 65 537 the exact diameter is 1.25 to 1.52 times log${sub} n.` : "");
+}
 
 // An integer written with digits, + - * ^ and brackets, such as 2^127 - 1 or 10^9 + 7.
 // Returns a BigInt, or throws an Error with a message for the reader.
@@ -127,6 +169,7 @@ function init(root) {
   const inBtn = root.querySelector(".wm-explore-in");
   const newBtn = root.querySelector(".wm-explore-new");
   const radiusOut = root.querySelector(".wm-explore-radius");
+  const far = root.querySelector(".wm-explore-far");
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -142,7 +185,7 @@ function init(root) {
   const other = document.createElement("option");
   other.value = "custom"; other.textContent = "another prime…";
   primeSel.appendChild(other);
-  primeSel.value = root.dataset.prime || PRESETS[3].value;
+  primeSel.value = root.dataset.prime || DEFAULT_PRIME;
   for (const l of ELLS) {
     const o = document.createElement("option");
     o.value = String(l); o.textContent = String(l);
@@ -162,7 +205,8 @@ function init(root) {
   };
   function sync() {
     const l = Number(ellSel.value);
-    outBtn.disabled = busy || !ball || whole || ball.radius >= maxRadius(l);
+    outBtn.disabled = busy || !ball || whole
+      || !roomToGrow(l, ball.vertices.length, ball.rings[ball.radius].length, ball.radius);
     inBtn.disabled = busy || !ball || ball.radius === 0;
     newBtn.disabled = busy || !start;
     radiusOut.textContent = ball ? String(ball.radius) : "–";
@@ -179,6 +223,7 @@ function init(root) {
       `${s.inFp} with j in Fₚ`,
     ];
     say(parts.join(" · ") + ". " + startNote + (note ? " " + note : ""));
+    if (far) far.textContent = howFar(countSupersingular(F.p), l);
   }
 
   // ---- drawing
@@ -272,7 +317,8 @@ function init(root) {
     return n > 0 && !whole;
   }
   async function growTo(r, id) {
-    while (id === run && ball.radius < r && !whole) {
+    while (id === run && ball.radius < r && !whole
+           && roomToGrow(ball.l, ball.vertices.length, ball.rings[ball.radius].length, ball.radius)) {
       if (!(await stepOut(id))) return;
       if (!still) await new Promise((res) => setTimeout(res, 620));
     }
@@ -288,7 +334,7 @@ function init(root) {
       shown = []; focus = -1; note = ""; whole = false;
       jLine.textContent = `centre: j = ${showJ(F, j)}`;
       render();
-      await growTo(Math.min(r, maxRadius(ball.l)), id);
+      await growTo(r, id);
     } catch (e) {
       if (id === run) say(`The computation failed: ${e.message}`);
     } finally {
@@ -321,6 +367,7 @@ function init(root) {
     finish = () => {};
     cancelAnimationFrame(raf);
     ball = null; start = null; shown = []; note = ""; whole = false;
+    if (far) far.textContent = "";
     gRings.replaceChildren(); gEdges.replaceChildren(); gNodes.replaceChildren();
     jLine.textContent = "";
     try {
