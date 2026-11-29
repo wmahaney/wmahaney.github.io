@@ -26,6 +26,8 @@ website:
             text: cropmark
           - href: code/basic-tools.qmd#travel-notes
             text: travel_notes
+          - href: code/basic-tools.qmd#wowf-talent-planner
+            text: WOWF Talent Planner
       - text: Animations
         menu:
           - href: animations/walks.qmd

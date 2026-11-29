@@ -76,6 +76,27 @@
     - "Drafts are kept only in this browser's storage and can be lost; download what you want to keep."
     - "A note that includes images from the web makes the browser contact those sites."
 
+- name: WOWF Talent Planner
+  id: wowf-talent-planner
+  kind: basic-tool
+  status: live
+  summary: "Plan talent builds for every WoW Forever class."
+  url: "https://wmahaney.github.io/wowfe_talent_planner.ai/"
+  source: "https://github.com/wmahaney/wowfe_talent_planner.ai"
+  license: "GPL-3.0-or-later"
+  paper: ""
+  about: >-
+    WOWF Talent Planner plans talent builds for every class in WoW Forever. It shows
+    the bonuses a build adds up to, every skill and the level it is learned, and
+    class stats at any level. It is a fan tool, not affiliated with Blizzard.
+  usage:
+    - "Pick a class and a level, then spend talent points on the Talents tab."
+    - "See what the build gives you on the Bonuses, Skills and Stats tabs."
+    - "Press Copy link to share the build, or Reset build to start over."
+  limits:
+    - "Game data comes from Talents Forever and ForeverDB, so it is only as current as those sources."
+    - "Talent icons are loaded from Wowhead, so the page contacts that site."
+
 # ---- TEMPLATES (copy, uncomment, edit) ----------------------------------------
 #
 # Code for a paper:
