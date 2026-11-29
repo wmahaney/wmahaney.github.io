@@ -2,7 +2,10 @@
      through Quarto's include shortcode (see index.qmd), followed by a <script type="module"> tag loading assets/js/isogeny-hero.js (the path
      is relative to the page). To start in the growing-ball animation instead of the
      random walk, wrap the include in  ::: {data-mode="ball"}  ...  :::
-     The data (assets/data/isogeny/) is made by _scripts/isogeny_graphs.py. -->
+     The data (assets/data/isogeny/) is made by _scripts/isogeny_graphs.py.
+     The "local exploration" entry of the animation menu shows the Local exploration widget
+     (_partials/explore-widget.qmd, included at the end of this file) in place of the
+     graph; isogeny-hero.js loads its script, assets/js/explore.js, when it is chosen. -->
 
 ```{=html}
 <figure class="wm-graph" id="wm-graph">
@@ -36,6 +39,11 @@
       <p class="wm-anim-title">Spectral law (Kesten–McKay)</p>
       <p>The eigenvalues of the Hecke operator T<sub>ℓ</sub> on S<sub>2</sub>(Γ<sub>0</sub>(p)), which are the eigenvalues of G<sub>p</sub>(ℓ) other than ℓ + 1, for 129 primes p from 101 to 49991, against the Kesten–McKay density (red), their limit as p → ∞ (Serre). The corner shows the Kolmogorov distance. With ℓ = 2, 3 or 2, 3, 5: the eigenvalues of T<sub>2</sub> + T<sub>3</sub> (+ T<sub>5</sub>) against the convolution of the Kesten–McKay laws. With ℓ → ∞: the Kesten–McKay laws themselves, rescaled by 1/√ℓ, against their limit, the Sato–Tate law; more on the <a href="/animations/limits.html">Limit laws</a> page.</p>
       <p class="wm-anim-params"><span>Parameters</span> ℓ · speed</p>
+    </section>
+    <section data-anim="explore" data-title="Local exploration" hidden>
+      <p class="wm-anim-title">Local exploration</p>
+      <p>For a large prime p the graph G<sub>p</sub>(ℓ) has about p/12 vertices, far too many to draw. This computes a piece of it in the browser: the curves within r isogenies of a random supersingular curve, for p up to 1024 bits. Around a random curve the ball is a tree until its size approaches √p; an edge that closes a cycle is drawn in red. More on the <a href="/animations/explore.html">Local exploration</a> page.</p>
+      <p class="wm-anim-params"><span>Parameters</span> p · ℓ · radius (step out, step in) · a new random curve · click a curve to move the centre there</p>
     </section>
   </div>
   <div class="wm-graph-controls">
@@ -83,6 +91,7 @@
         <option value="cycle">blooming for collision</option>
         <option value="ball">blooming for conjugates</option>
         <option value="spectral">spectral law (Kesten–McKay)</option>
+        <option value="explore">local exploration</option>
       </select>
     </label>
     <label class="wm-graph-ell">ℓ =
@@ -95,7 +104,7 @@
         <option value="inf">→ ∞</option>
       </select>
     </label>
-    <button type="button" class="wm-q" data-terms="viewer walk cycle ball until spectral km sums" aria-label="What do the animations show?" aria-expanded="false">?</button>
+    <button type="button" class="wm-q" data-terms="viewer walk cycle ball until spectral km sums explore" aria-label="What do the animations show?" aria-expanded="false">?</button>
     <label class="wm-graph-history">history
       <select class="wm-graph-trail-len" aria-label="Number of recent steps to keep highlighted">
         <option value="10" selected>10 steps</option>
@@ -189,6 +198,8 @@
       <dd>The ball of radius r around a vertex v is the set of vertices at most r steps from v. It grows one layer at a time until it contains a conjugate pair {w, w<sup>(p)</sup>} (in the quotient by Frobenius: until it reaches a vertex by a second lift, or reaches the F<sub>p</sub>-subgraph), then shows shortest paths from v. Tap a vertex to start there.</dd>
       <dt data-term="spectral">Spectral law</dt>
       <dd>The eigenvalues of the Hecke operator T<sub>ℓ</sub> on S<sub>2</sub>(Γ<sub>0</sub>(p)), the weight-2 cusp forms of level p, are the eigenvalues of the adjacency matrix of G<sub>p</sub>(ℓ) other than ℓ + 1. The animation shows their histogram as p grows, against the Kesten–McKay density.</dd>
+      <dt data-term="explore">Local exploration</dt>
+      <dd>For a large p the whole graph cannot be drawn, so this computes only the ball of radius r around one curve: the neighbours of a curve with invariant j are the roots of the modular polynomial Φ<sub>ℓ</sub>(j, Y) in F<sub>p²</sub>. The centre is a random supersingular curve, reached by a long random walk from a curve with complex multiplication. Nothing is read from a file, so p can be any prime of up to 1024 bits.</dd>
       <dt data-term="km">Kesten–McKay law</dt>
       <dd>The distribution with density (ℓ+1)√(4ℓ − x²) / (2π((ℓ+1)² − x²)) on [−2√ℓ, 2√ℓ]: the spectral measure of the infinite (ℓ+1)-regular tree. Serre proved that the eigenvalues of T<sub>ℓ</sub> on S<sub>2</sub>(Γ<sub>0</sub>(p)) become distributed according to it as p → ∞.</dd>
       <dt data-term="sums">Sums: the joint law pushed forward</dt>
@@ -198,4 +209,11 @@
     </dl>
   </details>
 </figure>
+<div class="wm-explore-embed" hidden>
+```
+
+{{< include /_partials/explore-widget.qmd >}}
+
+```{=html}
+</div>
 ```

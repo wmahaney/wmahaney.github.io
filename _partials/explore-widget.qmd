@@ -1,11 +1,14 @@
-<!-- The Local exploration widget, on animations/explore.qmd, followed by a
-     <script type="module"> tag loading assets/js/explore.js. Nothing is loaded from
+<!-- The Local exploration widget, on animations/explore.qmd and the home page, followed by a
+     <script type="module"> tag loading assets/js/explore.js. It is also the "local
+     exploration" entry of the animation menu in _partials/isogeny-widget.qmd, which loads
+     explore.js itself. There can be several on a page: each one starts the first time it
+     comes into view. Nothing is loaded from
      assets/data: the curves are computed in the browser by assets/js/ssgraph.js. To start
      at another prime, put data-prime="..." (one of PRESETS in assets/js/explore.js, in
      decimal) on the <figure>. Statements and proofs: animations/about.qmd#explore. -->
 
 ```{=html}
-<figure class="wm-graph wm-explore" id="wm-explore">
+<figure class="wm-graph wm-explore">
   <div class="wm-anim-info">
     <section>
       <p>For a large prime p the graph G<sub>p</sub>(ℓ) has about p/12 vertices, far too many to store or draw. This page computes a piece of it instead. It picks a supersingular curve at random, by a long random walk from a curve with complex multiplication, and finds the curves within r isogenies of degree ℓ of it: the neighbours of a curve with invariant j are the roots of the modular polynomial Φ<sub>ℓ</sub>(j, Y) in F<sub>p²</sub>. Around a random curve the ball is a tree until its size approaches √p; an edge that closes a cycle is drawn in red. Under the picture: about how many steps it takes to reach every curve (the diameter), and for the small primes in the menu the ball can grow to the whole graph.</p>
@@ -13,7 +16,7 @@
     </section>
   </div>
   <div class="wm-graph-stage">
-    <svg class="wm-graph-svg" role="img" aria-labelledby="wm-explore-caption"></svg>
+    <svg class="wm-graph-svg" role="img"></svg>
     <a class="wm-graph-eye" href="/animations/about.html#explore" data-tip="Statements and proofs" aria-label="Statements and proofs">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/></svg>
     </a>
@@ -37,7 +40,7 @@
     <button type="button" class="wm-graph-play wm-explore-new">New random curve</button>
   </div>
   <figcaption>
-    <span class="wm-graph-caption" id="wm-explore-caption">The ball around a random supersingular curve.</span>
+    <span class="wm-graph-caption">The ball around a random supersingular curve.</span>
     <span class="wm-explore-j"></span>
     <span class="wm-graph-stats" aria-live="polite"></span>
     <span class="wm-explore-far"></span>

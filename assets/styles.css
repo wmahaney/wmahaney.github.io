@@ -1372,3 +1372,18 @@ div[data-mode] > .wm-graph .wm-anim-title { display: none; }
 .wm-explore-j { font-family: var(--wm-mono, ui-monospace, monospace); font-size: 0.76rem; color: var(--wm-ink); min-height: 1.2em; overflow-wrap: anywhere; }
 /* While a ring is being computed the picture stays readable. */
 .wm-explore.wm-graph-loading .wm-graph-svg { opacity: 1; }
+/* "local exploration" in the animation menu of the isogeny-graph widget
+   (_partials/isogeny-widget.qmd): the Local exploration widget below the menu replaces the
+   graph, and the description in the widget's info box replaces the embedded one. */
+.wm-graph[data-mode="explore"] .wm-graph-controls,
+.wm-graph[data-mode="explore"] .wm-graph-stage,
+.wm-graph[data-mode="explore"] > figcaption,
+.wm-graph[data-mode="explore"] .wm-graph-glossary,
+.wm-graph[data-mode="explore"] .wm-graph-ell,
+.wm-graph[data-mode="explore"] .wm-graph-history,
+.wm-graph[data-mode="explore"] .wm-graph-until,
+.wm-graph[data-mode="explore"] .wm-graph-play,
+.wm-graph[data-mode="explore"] .wm-graph-speed-label,
+.wm-explore-embed .wm-anim-info { display: none; }
+.wm-explore-embed[hidden] { display: none; }
+.wm-explore-embed > .wm-explore { margin-top: 0.75rem; }

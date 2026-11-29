@@ -390,6 +390,14 @@ function init(root, index, base) {
         "S₂(Γ₀(p)), for growing p, against the Kesten–McKay law (red).";
   }
 
+  // The Local exploration widget for the "local exploration" entry of the menu: the
+  // .wm-explore-embed block that follows the figure in _partials/isogeny-widget.qmd.
+  let exploreEmbed = root.nextElementSibling;
+  while (exploreEmbed && !exploreEmbed.classList.contains("wm-explore-embed")) {
+    exploreEmbed = exploreEmbed.nextElementSibling;
+  }
+  let exploreLoaded = null;
+
   let buildId = 0;
   async function build() {
     const id = ++buildId;
@@ -397,6 +405,19 @@ function init(root, index, base) {
     root.dataset.mode = mode;
     showInfo();
     svg.classList.toggle("wm-spec-mode", mode === "spectral");
+    if (exploreEmbed) exploreEmbed.hidden = mode !== "explore";
+    if (mode === "explore") {         // Local exploration: its own widget replaces the graph
+      hideTip(); showEmpty(null);
+      ballStatus.hidden = true;
+      stats.textContent = "";
+      if (!exploreLoaded) {
+        exploreLoaded = import("./explore.js")
+          .then((m) => m.startAll())
+          .catch(() => { exploreLoaded = null; });
+      }
+      await exploreLoaded;
+      return;
+    }
     if (mode === "spectral") {        // the spectral law: no graph is drawn
       hideTip(); showEmpty(null);
       ballStatus.hidden = true;
@@ -1263,7 +1284,7 @@ function init(root, index, base) {
   // The frame loop runs only while something moves: not in the plain graph viewer, not
   // when paused, and (see frame) not off screen or in a hidden tab.
   function startLoop() {
-    if (playing && mode !== "view" && !raf) raf = requestAnimationFrame(frame);
+    if (playing && mode !== "view" && mode !== "explore" && !raf) raf = requestAnimationFrame(frame);
   }
   function setPlaying(on) {
     playing = on;
@@ -1293,7 +1314,8 @@ function init(root, index, base) {
       if (walker.hit) walker.hit.holdUntil += dt;
     }
     builtStill = false;
-    if (state.sim && !reduced && visible && mode !== "spectral" && state.sim.alpha() > state.sim.alphaMin()) {
+    if (state.sim && !reduced && visible && mode !== "spectral" && mode !== "explore"
+        && state.sim.alpha() > state.sim.alphaMin()) {
       state.sim.restart();
     }
     startLoop();
@@ -1435,7 +1457,8 @@ function init(root, index, base) {
       visible = entry.isIntersecting;
       if (!state.sim) return;
       if (visible) {
-        if (!reduced && playing && mode !== "spectral" && state.sim.alpha() > 0.02) state.sim.restart();
+        if (!reduced && playing && mode !== "spectral" && mode !== "explore"
+            && state.sim.alpha() > 0.02) state.sim.restart();
         startLoop();
       }
       else state.sim.stop();

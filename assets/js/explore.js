@@ -447,5 +447,27 @@ function init(root) {
   setPrime(BigInt(primeSel.value), primeSel.selectedOptions[0].textContent);
 }
 
-const root = typeof document !== "undefined" ? document.getElementById("wm-explore") : null;
-if (root) init(root);
+// Every Local exploration figure on the page (the home page has two: one in the page and
+// one in the isogeny-graph panel's animation menu). Each starts the first time it comes
+// into view, so a hidden one costs nothing until it is shown. isogeny-hero.js imports
+// this module when "local exploration" is chosen, and calls startAll() again.
+let figures = 0;
+export function startAll() {
+  if (typeof document === "undefined") return;
+  for (const fig of document.querySelectorAll("figure.wm-explore:not([data-wm-explore])")) {
+    fig.dataset.wmExplore = "";
+    const cap = fig.querySelector(".wm-graph-caption"), svg = fig.querySelector(".wm-graph-svg");
+    if (cap && svg) {
+      cap.id = cap.id || `wm-explore-caption-${++figures}`;
+      svg.setAttribute("aria-labelledby", cap.id);
+    }
+    if (!("IntersectionObserver" in window)) { init(fig); continue; }
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      seen.disconnect();
+      init(fig);
+    });
+    seen.observe(fig);
+  }
+}
+startAll();
