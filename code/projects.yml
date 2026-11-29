@@ -33,8 +33,8 @@
   kind: basic-tool
   status: live
   summary: "Crop a photo and mark it up in the browser."
-  url: "https://wmahaney.github.io/cropmark-ai/"
-  source: "https://github.com/wmahaney/cropmark-ai"
+  url: "https://wmahaney.github.io/cropmark.ai/"
+  source: "https://github.com/wmahaney/cropmark.ai"
   license: "CC0-1.0"
   paper: ""
   about: >-
@@ -51,15 +51,15 @@
     - "Edits cannot be reopened later: the download is the only output."
   also:
     - label: "Desktop version and core library"
-      url: "https://github.com/wmahaney/cropmark_base-ai"
+      url: "https://github.com/wmahaney/cropmark_tool.ai"
 
 - name: travel_notes
   id: travel-notes
   kind: basic-tool
   status: live
   summary: "Markdown notes with LaTeX math, downloadable as Markdown or PDF."
-  url: "https://wmahaney.github.io/travel_notes-ai/"
-  source: "https://github.com/wmahaney/travel_notes-ai"
+  url: "https://wmahaney.github.io/travel_notes.ai/"
+  source: "https://github.com/wmahaney/travel_notes.ai"
   license: "CC0-1.0"
   paper: ""
   about: >-
@@ -75,6 +75,27 @@
     - "The PDF comes from the browser's print dialog."
     - "Drafts are kept only in this browser's storage and can be lost; download what you want to keep."
     - "A note that includes images from the web makes the browser contact those sites."
+
+- name: WOWF Talent Planner
+  id: wowf-talent-planner
+  kind: basic-tool
+  status: live
+  summary: "Plan talent builds for every WoW Forever class."
+  url: "https://wmahaney.github.io/wowfe_talent_planner.ai/"
+  source: "https://github.com/wmahaney/wowfe_talent_planner.ai"
+  license: "GPL-3.0-or-later"
+  paper: ""
+  about: >-
+    WOWF Talent Planner plans talent builds for every class in WoW Forever. It shows
+    the bonuses a build adds up to, every skill and the level it is learned, and
+    class stats at any level. It is a fan tool, not affiliated with Blizzard.
+  usage:
+    - "Pick a class and a level, then spend talent points on the Talents tab."
+    - "See what the build gives you on the Bonuses, Skills and Stats tabs."
+    - "Press Copy link to share the build, or Reset build to start over."
+  limits:
+    - "Game data comes from Talents Forever and ForeverDB, so it is only as current as those sources."
+    - "Talent icons are loaded from Wowhead, so the page contacts that site."
 
 # ---- TEMPLATES (copy, uncomment, edit) ----------------------------------------
 #
@@ -121,8 +142,8 @@
 #   kind: basic-tool
 #   status: hidden
 #   summary: "One sentence on what it does."
-#   url: "https://wmahaney.github.io/REPOSITORY-ai/"
-#   source: "https://github.com/wmahaney/REPOSITORY-ai"
+#   url: "https://wmahaney.github.io/REPOSITORY.ai/"
+#   source: "https://github.com/wmahaney/REPOSITORY.ai"
 #   license: "CC0-1.0"
 #   paper: ""
 #   about: "A short paragraph: what it does and who it is for."
