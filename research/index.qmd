@@ -63,7 +63,7 @@ Preprint · 2026
 *Generating Sets for Maximal Orders in Rational Quaternion Algebras*
 :::
 ::: {.wm-paper-authors}
-K. Eisenträger, E. Z. Goren, A. Iezzi, H. Kir, E. Kırımlı, J. Love, W. E. Mahaney, J. Park, M. Sabitova
+K. Eisenträger, E. Z. Goren, A. Iezzi, H. Kır, E. Kırımlı, J. R. Love, W. E. Mahaney, J. Park, M. Sabitova
 :::
 
 <!-- TO FILL IN: one plain-language sentence about the result. Delete this comment line and

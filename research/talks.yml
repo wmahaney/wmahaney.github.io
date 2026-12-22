@@ -9,27 +9,52 @@
 #           to the talk. Leave it as "" and nothing is shown.
 # Only talks that have been given go here.
 
+- year: 2026
+  title: "Meet-in-the-midL and graph expansion"
+  venue: "Applied Algebra Days V, Florida Atlantic University"
+  slides: ""
+
+- year: 2026
+  title: "Generating sets for maximal orders in rational quaternion algebras"
+  venue: "Algebra Seminar, Virginia Tech"
+  slides: ""
+
+- year: 2026
+  title: "Multivariate Goppa codes"
+  venue: "27th ILAS Conference, Virginia Tech"
+  slides: ""
+
+- year: 2026
+  title: "Asymptotic spectral approximation for supersingular L-isogeny graphs"
+  venue: "Joint Mathematics Meetings, Washington, DC"
+  slides: ""
+
+- year: 2025
+  title: "Computing isogenies at singular points of the modular polynomial"
+  venue: "AMS Fall Southeastern Sectional Meeting, Tulane University"
+  slides: ""
+
 - year: 2025
   title: "Computing isogenies at singular points of the modular polynomial"
   venue: "MASON VII, University of Maryland"
   slides: ""
 
-- year: 2025
+- year: 2024
   title: "Computing isogenies at singular points of the modular polynomial"
-  venue: "AMS Southeast Sectional Meeting, Tulane University"
-  slides: ""
-
-- year: 2025
-  title: "Computing isogenies at singular points of the modular polynomial"
-  venue: "AMS Eastern Sectional Meeting, Howard University"
+  venue: "PANTS XXXVIII, Wake Forest University"
   slides: ""
 
 - year: 2024
   title: "Computing isogenies at singular points of the modular polynomial"
-  venue: "AMS Central Sectional Meeting, University of Wisconsin–Milwaukee"
+  venue: "AMS Spring Central Sectional Meeting, University of Wisconsin–Milwaukee"
   slides: ""
 
 - year: 2024
   title: "Computing isogenies at singular points of the modular polynomial"
-  venue: "PANTS XXXVII, Wake Forest University"
+  venue: "AMS Spring Eastern Sectional Meeting, Howard University"
+  slides: ""
+
+- year: 2023
+  title: "Multivariate Goppa codes"
+  venue: "Master’s thesis presentation, Virginia Tech"
   slides: ""
