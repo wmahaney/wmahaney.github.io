@@ -25,11 +25,11 @@ aliases:
 <p class="wm-eyebrow">Number Theory · Cryptography · Probability</p>
 <h1 class="wm-name">William E. Mahaney</h1>
 <div class="wm-bar"></div>
-<p class="wm-position">PhD student in Mathematics, Virginia Tech</p>
+<p class="wm-position">PhD candidate in Mathematics, Virginia Tech</p>
 ```
 
 ::: {.wm-bio}
-I study stochastic problems in Number Theory and Cryptography, particularly related to supersingular elliptic curves and quaternion algebras.
+I study probabilistic issues in Number Theory and Cryptography, particularly related to supersingular elliptic curves and quaternion algebras.
 :::
 
 <!-- PROFILE LINKS. arXiv and ORCID buttons are added after GitHub automatically once
@@ -95,7 +95,7 @@ I study stochastic problems in Number Theory and Cryptography, particularly rela
 ::: {.wm-about-text}
 [About me]{.wm-box-label}
 
-I am a PhD student in Mathematics at Virginia Tech in Blacksburg, Virginia.
+I am a PhD candidate in Mathematics at Virginia Tech in Blacksburg, Virginia.
 
 <!-- ADD MORE ABOUT YOURSELF HERE: a few sentences between the line above and the hobbies line below. -->
 

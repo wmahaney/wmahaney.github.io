@@ -63,7 +63,7 @@ END -->
 
 ## Mentoring & Outreach
 
-I am a founding member of the organizing committee of the Directed Reading Program at Virginia Tech (2024–present).
+I am a founding and current member of the organizing committee of the Directed Reading Program at Virginia Tech (2024–present), and I have mentored in the program, in number theory (Fall 2024 and Spring 2026).
 
-<!-- TO FILL IN: one or two sentences on what the program does, any projects you have
+<!-- TO FILL IN: one or two sentences on what the program does, the projects you have
      mentored (student first names or initials, topic, semester), and a link to its page. -->
