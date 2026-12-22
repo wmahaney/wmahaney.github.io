@@ -47,7 +47,6 @@ website:
       # statement you list.
       - href: teaching/index.qmd
         text: Teaching
-      # The AI tab appears here once ai/index.qmd is no longer a draft.
       - href: ai/index.qmd
         text: AI
       - href: cv/index.qmd

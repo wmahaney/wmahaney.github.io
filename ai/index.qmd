@@ -1,9 +1,6 @@
 ---
 title: "AI"
-description: "AI-related projects and statements of William E. Mahaney."
-# HIDDEN UNTIL READY. While the next line says "draft: true" this page is not published
-# and its menu entry does not appear. Delete the line once the page has content.
-draft: true
+description: "AI-related projects of William E. Mahaney."
 listing:
   id: ai-projects
   contents: "projects/*/index.qmd"

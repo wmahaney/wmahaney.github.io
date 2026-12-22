@@ -214,8 +214,10 @@ repository; use `quarto preview --profile private` on your own computer, or a pr
 
 **Publishing a statement:** delete its `draft: true`, then copy the "Statements" menu entry
 from `_quarto-private.yml` into `_quarto-public.yml` (listing only the statements that are
-published), and merge into `main`. The AI tab (`ai/index.qmd`) and the Statements overview
-page (`statements/index.qmd`) are drafts too, and work the same way. To add an AI project, copy
+published), and merge into `main`. The Statements overview page
+(`statements/index.qmd`) is a draft too, and works the same way.
+
+**The AI page** (`ai/index.qmd`) is published. To add an AI project, copy
 `ai/projects/_template.qmd`.
 
 ## Animations and the isogeny graphs
@@ -406,7 +408,7 @@ fit within `MAX_VERTICES` (1600) curves, so for small primes it reaches the whol
 | `teaching/index.qmd` | Teaching page |
 | `cv/` | CV page, the LaTeX source of the CV (`cv/cv.tex`), and `cv/README.md` |
 | `cv_william_mahaney.pdf` | The CV PDF the site serves when there is no `cv/cv.tex` |
-| `statements/`, `ai/` | Statements and the AI page (drafts) |
+| `statements/`, `ai/` | Statements (drafts) and the AI page, with its projects in `ai/projects/` |
 | `ai-disclosure/index.qmd` | How AI was used in building the site |
 | `files/papers/`, `files/talks/`, `files/teaching/`, `files/statements/` | Uploads: PDFs. Each folder has an `_UPLOAD_HERE.md` note |
 | `images/` | Uploads: profile photo, figures, favicon, social card |

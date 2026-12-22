@@ -1,0 +1,25 @@
+---
+title: "Jumper: John Henry's Revenge"
+description: "A browser platformer: John Henry, the steel-driving folk hero, against an army of AI robots."
+categories: [game]
+---
+
+::: {.wm-actions}
+[Play](https://wmahaney.github.io/jumper.ai/){.wm-btn .wm-btn-fill}
+[Level editor](https://wmahaney.github.io/jumper.ai/editor.html){.wm-btn .wm-btn-outline}
+[Code](https://github.com/wmahaney/jumper.ai){.wm-btn .wm-btn-outline}
+:::
+
+The machines took the railroad, and John Henry is taking it back. Jumper is a 2D platformer with six worlds, a boss at the end of each, and a level editor for making your own levels. It runs in the browser, with nothing to install, and needs a keyboard.
+
+## Controls
+
+| Action | Keys |
+|---|---|
+| Move | ← → or A D |
+| Jump | Space, ↑, W or Z (hold for a higher jump) |
+| Drop through a platform | Hold ↓ or S |
+| Restart the level | R |
+| Menu | Esc |
+
+Progress is saved in your browser, so clearing the site's data erases it.
