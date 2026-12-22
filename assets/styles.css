@@ -164,33 +164,6 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* ---- Home page: profile photo in the hero ------------------------------ */
-/* The photo is images/profile/profile.jpg. Until it exists the frame shows the
-   initials (index.qmd swaps them in when the image fails to load). */
-.wm-hero-photo {
-  flex: none;
-  width: clamp(140px, 20vw, 220px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: var(--wm-tint);
-  border: 4px solid var(--wm-surface);
-  box-shadow: 0 0 0 1.5px var(--wm-line), 0 12px 32px rgba(30, 36, 48, 0.10);
-}
-.wm-hero-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.wm-hero-initials {
-  display: none;
-  font: 700 clamp(2rem, 4vw, 3rem)/1 Georgia, "Times New Roman", serif;
-  letter-spacing: 0.04em;
-  color: var(--wm-accent);
-}
-.wm-photo-missing .wm-hero-initials { display: block; }
-
 /* ---- Home page: side panel holding the isogeny graphs ------------------- */
 /* Opened by the tab on the right edge (assets/js/side-panel.js); on a phone the tab
    is a button at the bottom right. On a screen at least 1600px wide the page and the
@@ -1362,3 +1335,47 @@ div[data-mode] > .wm-graph .wm-anim-title { display: none; }
 .wm-explore-j { font-family: var(--wm-mono, ui-monospace, monospace); font-size: 0.76rem; color: var(--wm-ink); min-height: 1.2em; overflow-wrap: anywhere; }
 /* While a ring is being computed the picture stays readable. */
 .wm-explore.wm-graph-loading .wm-graph-svg { opacity: 1; }
+
+/* ---- Phones and accessibility --------------------------------------- */
+/* On a narrow screen, wide tables scroll sideways inside the page instead of widening it. */
+@media (max-width: 767px) {
+  main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+/* Category chips and fold-out summaries: Quarto's grey fails contrast on the cream background. */
+.quarto-grid-item .listing-categories .listing-category,
+.quarto-title-meta .quarto-category,
+.quarto-categories .quarto-category,
+.quarto-category > a,
+.listing-category {
+  color: var(--wm-ink) !important;
+  opacity: 1 !important;
+}
+details > summary {
+  color: var(--wm-muted);
+}
+@media (max-width: 576px) {
+  /* The isogeny-graph button shrinks to a round icon, so it covers less of the page. */
+  .wm-side-tab {
+    padding: 0.8rem;
+  }
+  .wm-side-tab:hover { padding-right: 0.8rem; }
+  .wm-side-tab span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  body:has(.wm-side-tab) { padding-bottom: 4.5rem; }
+}
+/* CV page: phones cannot show a PDF inside a page, so they get a button instead. */
+.wm-cv-phone { display: none; }
+@media (max-width: 767px) {
+  .wm-cv-pdf { display: none; }
+  .wm-cv-phone { display: block; }
+}

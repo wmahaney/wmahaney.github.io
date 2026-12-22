@@ -1,5 +1,6 @@
 ---
 pagetitle: "William E. Mahaney"
+description: "Mathematics PhD candidate at Virginia Tech working on supersingular isogeny graphs, number theory, and post-quantum cryptography."
 page-layout: custom
 title-block-style: none
 aliases:
@@ -9,15 +10,6 @@ aliases:
 ::: {.wm-wrap}
 
 ::: {.wm-hero}
-
-```{=html}
-<!-- PROFILE PHOTO: upload a file named profile.jpg to the folder images/profile/
-     and it appears here automatically. Until then the frame shows the initials WEM. -->
-<div class="wm-hero-photo">
-  <img src="images/profile/profile.jpg" alt="Photo of William E. Mahaney" onerror="this.parentNode.classList.add('wm-photo-missing'); this.remove()">
-  <span class="wm-hero-initials" aria-hidden="true">WEM</span>
-</div>
-```
 
 ::: {.wm-hero-text}
 
