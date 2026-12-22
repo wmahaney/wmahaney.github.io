@@ -6,6 +6,9 @@ profile:
 project:
   type: website
   output-dir: _site
+  # A page with "draft: true" is still written out, as an empty file. This removes those files,
+  # so that their addresses show the "Page not found" page.
+  post-render: _scripts/remove_empty_drafts.ts
   # Files copied to the published site as-is (PDFs, images, slides, ...).
   # Anything you drop into files/ or images/ is published automatically.
   resources:

@@ -164,33 +164,6 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* ---- Home page: profile photo in the hero ------------------------------ */
-/* The photo is images/profile/profile.jpg. Until it exists the frame shows the
-   initials (index.qmd swaps them in when the image fails to load). */
-.wm-hero-photo {
-  flex: none;
-  width: clamp(140px, 20vw, 220px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: var(--wm-tint);
-  border: 4px solid var(--wm-surface);
-  box-shadow: 0 0 0 1.5px var(--wm-line), 0 12px 32px rgba(30, 36, 48, 0.10);
-}
-.wm-hero-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.wm-hero-initials {
-  display: none;
-  font: 700 clamp(2rem, 4vw, 3rem)/1 Georgia, "Times New Roman", serif;
-  letter-spacing: 0.04em;
-  color: var(--wm-accent);
-}
-.wm-photo-missing .wm-hero-initials { display: block; }
-
 /* ---- Home page: side panel holding the isogeny graphs ------------------- */
 /* Opened by the tab on the right edge (assets/js/side-panel.js); on a phone the tab
    is a button at the bottom right. On a screen at least 1600px wide the page and the

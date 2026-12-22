@@ -24,21 +24,10 @@ END -->
 
 ## Courses
 
-### Fall 2026
-
 ::: {.wm-course}
-::: {.wm-course-meta}
-Instructor · Virginia Tech
-:::
-::: {.wm-course-title}
-MATH 1214: Preparation for Calculus
-:::
-
-<!-- TO FILL IN: a short description, then delete this comment line and the "END" line.
 ::: {.wm-course-text}
-Two sentences: what the course covers, who takes it, and how you run it.
+**MATH 1214 (Instructor of Record, Fall 2026):** Preparation for Calculus readies students for MATH 1225, Calculus of a Single Variable. It covers functions, polynomial and rational functions, exponentials and logarithms, and trigonometry.
 :::
-END -->
 
 <!-- TO FILL IN: put PDFs in files/teaching/, fix the file names, then delete this comment
      line and the "END" line.
@@ -50,8 +39,8 @@ END -->
 END -->
 :::
 
-<!-- EARLIER COURSES. Copy the course card above under a new "### Semester Year" heading.
-     For a course you assisted with, change "Instructor" to "Teaching assistant" or "Recitation leader". -->
+<!-- MORE COURSES. Copy the course card above, newest first, and edit its first line: course number,
+     role ("Instructor of Record", "Teaching Assistant", "Recitation Leader") and semester. -->
 
 <!-- 3. MATERIALS. TO FILL IN, then delete this comment line and the "END" line.
 ## Materials

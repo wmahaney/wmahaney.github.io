@@ -59,7 +59,7 @@ Edit the piece, then delete the first line (`<!-- TO FILL IN ...`) and the last 
 Everything between `<!--` and `-->` is left out of the published pages.
 
 **3. Drafts.** A page whose header says `draft: true` is not published and does not appear in
-menus or listings. Delete that line to publish the page.
+menus or listings; its address shows "Page not found". Delete that line to publish the page.
 
 **4. Underscores.** A file or folder whose name starts with `_` is never published: the
 `_UPLOAD_HERE.md` notes, the templates, `_partials/`, `_scripts/`, `_tests/`.
@@ -76,7 +76,6 @@ File: `index.qmd`.
 | Local exploration | The `::: {.wm-home-explore}` block: the interactive ball from `animations/explore.qmd`. Delete the block and the script tag after it to remove it |
 | The four cards (Research, Writing, Code, Teaching) | The `<section class="wm-cards">` block. Each card is one `<a class="wm-card" ...> ... </a>`. Icon names come from [Bootstrap Icons](https://icons.getbootstrap.com) |
 | About me | The paragraphs inside `::: {.wm-about-text}` |
-| Profile photo (the circle beside your name) | Upload `images/profile/profile.jpg` (see the note in that folder). Until it exists, the circle shows the initials WEM |
 | The isogeny graphs | They sit in a side panel, opened by the "Isogeny graphs" tab on the right edge of the page (a button at the bottom right on a phone). The panel is the block at the end of `index.qmd`; it opens and closes with `assets/js/side-panel.js`, and its look is under "side panel" in `assets/styles.css`. On a screen at least 1600px wide the page moves over to make room; on a narrower one the panel covers it. For the graph itself see [Animations and the isogeny graphs](#animations-and-the-isogeny-graphs) |
 
 ## Menu bar and profile links
@@ -185,8 +184,8 @@ The CV page (`cv/index.qmd`) shows the PDF and has no text of its own to keep in
 
 ## Teaching
 
-File: `teaching/index.qmd`. Each course is a card (`::: {.wm-course}`). To add a semester, copy
-a card under a new `### Semester Year` heading. Syllabi and handouts go in `files/teaching/`.
+File: `teaching/index.qmd`. Each course is a card (`::: {.wm-course}`). To add one, copy a
+card above the others and edit its first line (course number, role, semester) and description. Syllabi and handouts go in `files/teaching/`.
 The page has hidden `TO FILL IN` pieces for your approach, course descriptions, materials and
 the Directed Reading Program.
 

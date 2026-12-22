@@ -21,7 +21,7 @@ SKELETON FOR THIS PAGE
 The website's own AI disclosure is at /ai-disclosure/ and is linked from the home page.
 -->
 
-<!-- 1. Your introduction goes here. -->
+I use Claude (Anthropic) as a coding and research agent in my personal projects. I use it to search for sources and cross-check mathematical claims, to write and debug code, to digitize handwritten notes, and to proofread. The projects below were built with it.
 
 <!-- 2. Un-hide once the AI statement is published: delete this comment line and the "END" line.
      The sentence describing the statement is yours to write.

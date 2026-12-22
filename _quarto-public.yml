@@ -8,12 +8,8 @@ website:
       # The name at the left of the menu links to the home page.
       - href: research/index.qmd
         text: Research
-      - text: Writing
-        menu:
-          - href: blog/index.qmd
-            text: Blog
-          - href: notes/index.qmd
-            text: Expository Notes
+      - href: writing/index.qmd
+        text: Writing
       # CODE. One "href" entry per live tool in code/projects.yml, each going to that
       # tool's section of the Basic Tools page.
       - text: Code
