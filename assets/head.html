@@ -5,3 +5,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<!-- Names for Quarto's search box, which it builds without one, so screen readers can announce it. -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  function label() {
+    var done = true;
+    document.querySelectorAll('.aa-DetachedSearchButton').forEach(function (b) { b.setAttribute('aria-label', 'Search this site'); });
+    document.querySelectorAll('.aa-Autocomplete').forEach(function (c) { c.setAttribute('aria-label', 'Search this site'); });
+    if (!document.querySelector('.aa-DetachedSearchButton, .aa-Autocomplete')) done = false;
+    return done;
+  }
+  if (!label()) {
+    var obs = new MutationObserver(function () { if (label()) obs.disconnect(); });
+    obs.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { obs.disconnect(); }, 10000);
+  }
+});
+</script>

@@ -18,6 +18,12 @@ to keep in step: to change the CV, edit cv/cv.tex. See cv/README.md.
 [GitHub](https://github.com/wmahaney){.wm-btn .wm-btn-outline aria-label="William Mahaney on GitHub" title="William Mahaney on GitHub"}
 :::
 
+<!-- On a phone (narrow screen) the embedded PDF is hidden and this line is shown instead;
+     see "CV page" in assets/styles.css. -->
+::: {.wm-cv-phone}
+[Open the CV as a PDF](../cv_william_mahaney.pdf){.wm-btn .wm-btn-outline}
+:::
+
 ```{=html}
 <object class="wm-cv-pdf" data="../cv_william_mahaney.pdf#view=FitH" type="application/pdf" aria-label="Curriculum vitae of William E. Mahaney (PDF)">
   <p>This browser does not show PDF files inside a page. <a href="../cv_william_mahaney.pdf">Open the CV as a PDF</a>.</p>

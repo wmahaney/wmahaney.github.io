@@ -1362,3 +1362,47 @@ div[data-mode] > .wm-graph .wm-anim-title { display: none; }
 .wm-explore-j { font-family: var(--wm-mono, ui-monospace, monospace); font-size: 0.76rem; color: var(--wm-ink); min-height: 1.2em; overflow-wrap: anywhere; }
 /* While a ring is being computed the picture stays readable. */
 .wm-explore.wm-graph-loading .wm-graph-svg { opacity: 1; }
+
+/* ---- Phones and accessibility --------------------------------------- */
+/* On a narrow screen, wide tables scroll sideways inside the page instead of widening it. */
+@media (max-width: 767px) {
+  main table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+/* Category chips and fold-out summaries: Quarto's grey fails contrast on the cream background. */
+.quarto-grid-item .listing-categories .listing-category,
+.quarto-title-meta .quarto-category,
+.quarto-categories .quarto-category,
+.quarto-category > a,
+.listing-category {
+  color: var(--wm-ink) !important;
+  opacity: 1 !important;
+}
+details > summary {
+  color: var(--wm-muted);
+}
+@media (max-width: 576px) {
+  /* The isogeny-graph button shrinks to a round icon, so it covers less of the page. */
+  .wm-side-tab {
+    padding: 0.8rem;
+  }
+  .wm-side-tab:hover { padding-right: 0.8rem; }
+  .wm-side-tab span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  body:has(.wm-side-tab) { padding-bottom: 4.5rem; }
+}
+/* CV page: phones cannot show a PDF inside a page, so they get a button instead. */
+.wm-cv-phone { display: none; }
+@media (max-width: 767px) {
+  .wm-cv-pdf { display: none; }
+  .wm-cv-phone { display: block; }
+}

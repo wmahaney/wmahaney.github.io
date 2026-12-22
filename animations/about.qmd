@@ -91,15 +91,15 @@ Let $\sigma(x) = x^p$. For $E\colon y^2 = x^3 + ax + b$ put $E^{(p)}\colon y^2 =
 
 Some examples, one prime per residue class. Each panel gives the numbers of vertices, edges and components; blue, red and green edges are 2-, 3- and 5-isogenies.
 
-![$G_p(2)$ by $p \bmod 8$.](../assets/img/spine/spine-2.svg)
+![$G_p(2)$ by $p \bmod 8$.](../assets/img/spine/spine-2.svg){fig-alt="Four panels, for p = 353, 349, 307 and 311, one prime in each class mod 8. Each draws the F_p-subgraph of the 2-isogeny graph in blue, with its numbers of vertices, edges and components."}
 
-![$G_p(\{2,3\})$ by $p \bmod 24$.](../assets/img/spine/spine-23.svg)
+![$G_p(\{2,3\})$ by $p \bmod 24$.](../assets/img/spine/spine-23.svg){fig-alt="Eight panels, for p = 409, 349, 389, 353, 367, 307, 347 and 311, one prime in each class mod 24. Each draws the F_p-subgraph of the {2,3}-isogeny graph, 2-isogenies in blue and 3-isogenies in red, with its numbers of vertices, edges and components."}
 
-![$G_p(\{2,3,5\})$ by $p \bmod 24$.](../assets/img/spine/spine-235.svg)
+![$G_p(\{2,3,5\})$ by $p \bmod 24$.](../assets/img/spine/spine-235.svg){fig-alt="Eight panels, for p = 409, 349, 389, 353, 367, 307, 347 and 311, one prime in each class mod 24. Each draws the F_p-subgraph of the {2,3,5}-isogeny graph, 2-, 3- and 5-isogenies in blue, red and green, with its numbers of vertices, edges and components."}
 
-![$G_p(2)$ with $\Gamma_0(5)$ structure, by $p \bmod 24$ (primes with $p \equiv \pm1 \pmod 5$; for the others it is empty).](../assets/img/spine/spine-2b5.svg)
+![$G_p(2)$ with $\Gamma_0(5)$ structure, by $p \bmod 24$ (primes with $p \equiv \pm1 \pmod 5$; for the others it is empty).](../assets/img/spine/spine-2b5.svg){fig-alt="Eight panels, for p = 241, 181, 101, 89, 79, 139, 131 and 71. Each draws the F_p-subgraph of the 2-isogeny graph with Gamma_0(5) structure, with its numbers of vertices, edges and components."}
 
-![$G_p(\{2,3\})$ with $\Gamma_0(5)$ structure, by $p \bmod 24$ (primes with $p \equiv \pm1 \pmod 5$).](../assets/img/spine/spine-23b5.svg)
+![$G_p(\{2,3\})$ with $\Gamma_0(5)$ structure, by $p \bmod 24$ (primes with $p \equiv \pm1 \pmod 5$).](../assets/img/spine/spine-23b5.svg){fig-alt="Eight panels, for p = 241, 181, 101, 89, 79, 139, 131 and 71. Each draws the F_p-subgraph of the {2,3}-isogeny graph with Gamma_0(5) structure, 2-isogenies in blue and 3-isogenies in red, with its numbers of vertices, edges and components."}
 
 ### An alternative display for level structure {#over}
 
@@ -107,11 +107,11 @@ For a graph with level structure, forgetting the level structure maps it onto $G
 
 Below, one prime per residue class. The header of each panel counts the components of the subgraph itself; the shaded boxes group pieces that Frobenius joins. As the [proposition below](#fixed-level) predicts, there are no gold vertices for $\Gamma_0(5)$ when $p \equiv \pm 2 \pmod 5$, for $\Gamma_1(5)$ unless $p \equiv 4 \pmod 5$, and for $\Gamma(2)$ when $p \equiv 1 \pmod 4$.
 
-![$G_p(2)$ with $\Gamma_0(5)$ structure over the $\mathbb{F}_p$-subgraph, by $p \bmod 5$.](../assets/img/spine/over-2b5.svg)
+![$G_p(2)$ with $\Gamma_0(5)$ structure over the $\mathbb{F}_p$-subgraph, by $p \bmod 5$.](../assets/img/spine/over-2b5.svg){fig-alt="Four panels, for p = 41, 47, 43 and 59, one prime in each nonzero class mod 5. Each draws the part of the 2-isogeny graph with Gamma_0(5) structure over the F_p-subgraph: vertices fixed by Frobenius in gold, the others in blue, joined to their Frobenius images by dashed lines."}
 
-![$G_p(2)$ with $\Gamma_1(5)$ structure over the $\mathbb{F}_p$-subgraph, by $p \bmod 5$ (a directed graph, drawn without arrows).](../assets/img/spine/over-2g15.svg)
+![$G_p(2)$ with $\Gamma_1(5)$ structure over the $\mathbb{F}_p$-subgraph, by $p \bmod 5$ (a directed graph, drawn without arrows).](../assets/img/spine/over-2g15.svg){fig-alt="Four panels, for p = 41, 47, 43 and 59, one prime in each nonzero class mod 5. Each draws the part of the 2-isogeny graph with Gamma_1(5) structure over the F_p-subgraph: vertices fixed by Frobenius in gold, the others in blue, joined to their Frobenius images by dashed lines."}
 
-![$G_p(3)$ with $\Gamma(2)$ structure over the $\mathbb{F}_p$-subgraph, by $p \bmod 8$.](../assets/img/spine/over-3g2.svg)
+![$G_p(3)$ with $\Gamma(2)$ structure over the $\mathbb{F}_p$-subgraph, by $p \bmod 8$.](../assets/img/spine/over-3g2.svg){fig-alt="Four panels, for p = 41, 53, 43 and 47, one prime in each odd class mod 8. Each draws the part of the 3-isogeny graph with Gamma(2) structure over the F_p-subgraph: vertices fixed by Frobenius in gold, the others in blue, joined to their Frobenius images by dashed lines."}
 
 ## The quotient by Frobenius {#folded}
 
