@@ -1122,16 +1122,6 @@ body.quarto-dark .quarto-color-scheme-toggle .bi::before,
 .wm-g-node.wm-g-node-c1 { fill: #1E8C8C; }
 .wm-key-c1 { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #1E8C8C; margin-left: 0.15rem; }
 
-/* ---- Home page: the job-search line (text in _partials/seeking.qmd) ------- */
-.wm-seeking p {
-  margin: 0;
-  padding-left: 0.9rem;
-  border-left: 3px solid var(--wm-accent2);
-  font-size: 1rem;
-  line-height: 1.55;
-  color: var(--wm-muted);
-}
-
 /* ---- arXiv and ORCID in the menu bar (assets/profile-links.lua) ---------- */
 .quarto-navbar-tools .wm-nav-id {
   font-family: var(--wm-sans);

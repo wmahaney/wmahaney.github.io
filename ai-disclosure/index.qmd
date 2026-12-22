@@ -12,12 +12,14 @@ Claude, an AI model made by Anthropic, was used while designing and building thi
 
 - The site's design: layout, colours, typography, and the templates behind each page.
 - The interactive isogeny graphs on the home page and the Animations pages: the script that computes them and the code that draws them.
+- The proofs on the [Read more](../animations/about.qmd) page that goes with the animations.
 - Page skeletons and the editing instructions inside the source files.
-- The [Code](../code/index.qmd) pages, and the step that builds the [CV](../cv/index.qmd) from its LaTeX source.
+- The [Code](../code/index.qmd) pages.
+- Managing the site's files, including building the pages and uploading them.
 
 ## What is mine
 
-The mathematics, the research described here, and the information about my papers, talks and teaching are my own. Every change Claude made was proposed as a pull request, which I reviewed before merging.
+My research, and the information about my papers, talks and teaching, are my own. Every change Claude made was proposed as a pull request, which I reviewed before merging.
 
 ## Checking
 

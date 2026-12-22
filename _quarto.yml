@@ -22,7 +22,7 @@ lang: en
 website:
   title: "William E. Mahaney"
   site-url: "https://wmahaney.github.io"
-  description: "Mathematics PhD student at Virginia Tech working on supersingular isogeny graphs, number theory, and post-quantum cryptography."
+  description: "Mathematics PhD candidate at Virginia Tech working on supersingular isogeny graphs, number theory, and post-quantum cryptography."
   favicon: images/favicon.svg
   # Picture shown when a link to the site is shared (1200 x 630).
   image: images/social-card.png

@@ -72,7 +72,6 @@ File: `index.qmd`.
 |---|---|
 | The line above your name ("Number Theory · Cryptography · Probability"), your name, your position | The block near the top of `index.qmd` that starts with `<p class="wm-eyebrow">` |
 | The introduction sentence | The paragraph inside `::: {.wm-bio}` |
-| The job-search line | `_partials/seeking.qmd` holds the sentence. To remove it, delete the line `{{< include /_partials/seeking.qmd >}}` in `index.qmd` |
 | The buttons (CV, Email, GitHub) | The block `::: {.wm-actions .wm-profile-links}`. arXiv and ORCID are added automatically; see [Menu bar and profile links](#menu-bar-and-profile-links) |
 | Local exploration | The `::: {.wm-home-explore}` block: the interactive ball from `animations/explore.qmd`. Delete the block and the script tag after it to remove it |
 | The four cards (Research, Writing, Code, Teaching) | The `<section class="wm-cards">` block. Each card is one `<a class="wm-card" ...> ... </a>`. Icon names come from [Bootstrap Icons](https://icons.getbootstrap.com) |
@@ -412,7 +411,7 @@ fit within `MAX_VERTICES` (1600) curves, so for small primes it reaches the whol
 | `ai-disclosure/index.qmd` | How AI was used in building the site |
 | `files/papers/`, `files/talks/`, `files/teaching/`, `files/statements/` | Uploads: PDFs. Each folder has an `_UPLOAD_HERE.md` note |
 | `images/` | Uploads: profile photo, figures, favicon, social card |
-| `_partials/` | Shared pieces: the isogeny graph, the job-search line |
+| `_partials/` | Shared pieces: the isogeny graph, the limit laws and local exploration widgets |
 | `assets/` | Styles, scripts, graph data, the two small Lua filters |
 | `_scripts/` | Python and SageMath scripts that compute the graph data and figures |
 | `_tests/` | Tests of the random-walk code, the limit laws and the local exploration |
