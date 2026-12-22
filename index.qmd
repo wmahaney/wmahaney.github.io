@@ -32,10 +32,6 @@ aliases:
 I study stochastic problems in Number Theory and Cryptography, particularly related to supersingular elliptic curves and quaternion algebras.
 :::
 
-<!-- JOB SEARCH LINE. The sentence is in _partials/seeking.qmd. To change it, edit that
-     file. To remove it, delete the next line. -->
-{{< include /_partials/seeking.qmd >}}
-
 <!-- PROFILE LINKS. arXiv and ORCID buttons are added after GitHub automatically once
      their ids are filled in under "profile-links" in _quarto.yml. -->
 ::: {.wm-actions .wm-profile-links}
